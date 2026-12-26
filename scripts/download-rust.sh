@@ -16,6 +16,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(dirname "$SCRIPT_DIR")"
 PACK_ASSETS="$ROOT_DIR/android/toolchain_rust/src/main/assets"
 WORK_DIR="$ROOT_DIR/toolchains/termux-packages"
+BASE_USR="$ROOT_DIR/android/app/src/main/assets/usr"
 
 . "$SCRIPT_DIR/lib/termux-packages.sh"
 
@@ -165,6 +166,13 @@ done < <(grep -rlZ --binary-files=text '/data/data/com.termux/files/usr/bin/sh' 
 
 termux_copy_notices "$PACK_ASSETS/usr" "${REQUIRED_PACKAGES[@]}"
 
+# Notices are copied after the drop because they replace per-package
+# symlinks with real files, so dropping before them would leave the
+# replacement in the pack (usr/share/doc/libffi/copyright among them).
+echo ""
+echo "Dropping anything the base APK already ships..."
+termux_drop_base_overlaps "$PACK_ASSETS/usr" "$BASE_USR"
+
 echo ""
 echo "Writing toolchain_rust.json..."
 BINARIES='['
@@ -248,6 +256,22 @@ if [ "$verify_failures" -gt 0 ]; then
     exit 1
 fi
 echo "  $verify_checked binaries verified: architecture, dependencies, 16 KB alignment"
+
+echo ""
+echo "=== Verifying nothing here is also in the base APK ==="
+overlap=0
+if [ -d "$BASE_USR" ]; then
+    while IFS= read -r rel; do
+        if [ -e "$BASE_USR/${rel#usr/}" ]; then
+            echo "  ERROR: $rel is also shipped by the base APK" >&2
+            overlap=$((overlap + 1))
+        fi
+    done < <(cd "$PACK_ASSETS" && find usr -type f)
+    if [ "$overlap" -gt 0 ]; then exit 1; fi
+    echo "  none"
+else
+    echo "  skipped: $BASE_USR is absent"
+fi
 
 echo ""
 echo "=== Verifying no file in the pack names a shell it cannot reach ==="
