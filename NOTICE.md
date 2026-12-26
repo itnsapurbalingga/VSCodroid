@@ -149,9 +149,20 @@ and the base APK for the table above.
 | [libxml2](https://gitlab.gnome.org/GNOME/libxml2) | MIT | C/C++ |
 | [ndk-sysroot](https://github.com/termux/termux-packages/tree/master/packages/ndk-sysroot) | NCSA, with BSD, Apache-2.0, MIT and GPL-2.0 WITH Linux-syscall-note in the headers | C/C++ |
 
-GMP is copyleft; its source offer is in `docs/LEGAL_NOTICES.md` beside the rest,
-and the LGPL-3.0 text it requires ships in the base app, which is the only
-licences screen a device installing the Ruby pack has.
+The remaining rows are components from the packs the picker does not offer directly.
+
+| Component | License | Shipped with |
+|---|---|---|
+| [Lua](https://www.lua.org) | MIT | Lua |
+| [Perl](https://www.perl.org) | Perl artistic license or GPL-2.0-or-later | Perl |
+| [libandroid-utimes](https://android.googlesource.com/platform/frameworks/base) | BSD-2-Clause | Perl |
+| [libpsl-native](https://github.com/rockdaboot/libpsl) | MIT | PowerShell |
+| [Rust](https://www.rust-lang.org) | MIT/Apache-2.0 | Rust |
+
+GMP is copyleft; Perl is dual-licensed, and its GPL option is offered in
+`docs/LEGAL_NOTICES.md` beside the rest. The LGPL-3.0 text GMP requires ships
+in the base app, which is the only licences screen a device installing the Ruby
+pack has.
 
 LLVM is libLLVM.so and libclang-cpp.so, and the clang driver, lld, the llvm-*
 tools, clangd, the compiler-rt builtins archive and the libc++ headers come from the

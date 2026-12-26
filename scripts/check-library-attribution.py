@@ -285,6 +285,54 @@ TOOLCHAIN_LIBRARIES = {
     "libpthread.so": ("ndk-sysroot", "NCSA"),
     "librt.so": ("ndk-sysroot", "NCSA"),
     "libutil.so": ("ndk-sysroot", "NCSA"),
+    # --- Lua (lua54) ---
+    "liblua5.4.so": ("Lua", "MIT"),
+    # --- Perl (perl, plus the Android compatibility library it links) ---
+    "libperl.so": ("Perl", "Perl artistic license or GPL-2.0-or-later"),
+    "libandroid-utimes.so": ("libandroid-utimes", "BSD-2-Clause"),
+    # --- PowerShell (OpenSSL, ICU, zlib and libpsl from its dependency set) ---
+    "libcrypto.so": ("OpenSSL", "Apache-2.0"),
+    "libssl.so": ("OpenSSL", "Apache-2.0"),
+    "libz.so": ("zlib", "Zlib"),
+    "libz.so.1.4": ("zlib", "Zlib"),
+    "libpsl-native.so": ("libpsl-native", "MIT"),
+    "libicudata.so": ("ICU", "ICU"),
+    "libicudata.so.79.1": ("ICU", "ICU"),
+    "libicui18n.so": ("ICU", "ICU"),
+    "libicui18n.so.79.1": ("ICU", "ICU"),
+    "libicuio.so": ("ICU", "ICU"),
+    "libicuio.so.79": ("ICU", "ICU"),
+    "libicuio.so.79.1": ("ICU", "ICU"),
+    "libicutest.so": ("ICU", "ICU"),
+    "libicutest.so.79": ("ICU", "ICU"),
+    "libicutest.so.79.1": ("ICU", "ICU"),
+    "libicutu.so": ("ICU", "ICU"),
+    "libicutu.so.79": ("ICU", "ICU"),
+    "libicutu.so.79.1": ("ICU", "ICU"),
+    "libicuuc.so": ("ICU", "ICU"),
+    "libicuuc.so.79.1": ("ICU", "ICU"),
+    # --- Rust (the rustc distribution and its build dependencies; LTO and
+    # Remarks are LLVM runtime libraries from libllvm) ---
+    "libLTO.so": ("LLVM", "Apache-2.0 WITH LLVM-exception, NCSA"),
+    "libRemarks.so": ("LLVM", "Apache-2.0 WITH LLVM-exception, NCSA"),
+    "librustc_driver-7c55a7ac12f3acc9.so": ("Rust", "MIT/Apache-2.0"),
+    "librustc_macros-f4b207abaa677635.so": ("Rust", "MIT/Apache-2.0"),
+    "librustc_index_macros-d7963d8e412f25b2.so": ("Rust", "MIT/Apache-2.0"),
+    "librustc_type_ir_macros-dfb15ea957b73420.so": ("Rust", "MIT/Apache-2.0"),
+    "libdarling_macro-4692e5af052c1d3a.so": ("Rust", "MIT/Apache-2.0"),
+    "libderive_setters-a97f59f5fafe33f1.so": ("Rust", "MIT/Apache-2.0"),
+    "libderive_where-9a5f2b649ce3f1a4.so": ("Rust", "MIT/Apache-2.0"),
+    "libdisplaydoc-8d14172348546b05.so": ("Rust", "MIT/Apache-2.0"),
+    "libproc_macro_hack-e2ac26f440db3890.so": ("Rust", "MIT/Apache-2.0"),
+    "libref_cast_impl-1826c8bb1a290459.so": ("Rust", "MIT/Apache-2.0"),
+    "libschemars_derive-d121e8789ffeaaa3.so": ("Rust", "MIT/Apache-2.0"),
+    "libserde_derive-aa2f3c1c59d8a8a5.so": ("Rust", "MIT/Apache-2.0"),
+    "libthiserror_impl-0ace93af1a8bfdd8.so": ("Rust", "MIT/Apache-2.0"),
+    "libtracing_attributes-7812f0bbac7d2d55.so": ("Rust", "MIT/Apache-2.0"),
+    "libunic_langid_macros_impl-0772708dc9d8bc77.so": ("Rust", "MIT/Apache-2.0"),
+    "libyoke_derive-2d4e0ffbe72524a1.so": ("Rust", "MIT/Apache-2.0"),
+    "libzerofrom_derive-f2a1742dacd01f83.so": ("Rust", "MIT/Apache-2.0"),
+    "libzerovec_derive-602db4e80f7a2252.so": ("Rust", "MIT/Apache-2.0"),
 }
 
 # Where each component's own notice reaches the device, as a path under
@@ -374,6 +422,11 @@ NOTICE_DIRS = {
     # libllvm's package carries the project's LICENSE.TXT; clang, lld, llvm and
     # libcompiler-rt carry no doc directory of their own.
     "LLVM": "usr/share/doc/libllvm",
+    "Lua": "usr/share/doc/lua54",
+    "Perl": "usr/share/doc/perl",
+    "libandroid-utimes": "usr/share/doc/libandroid-utimes",
+    "libpsl-native": "usr/share/doc/libpsl-native",
+    "Rust": "usr/share/doc/rust",
     "libxml2": "usr/share/doc/libxml2",
     "ndk-sysroot": "usr/share/doc/ndk-sysroot",
 }
