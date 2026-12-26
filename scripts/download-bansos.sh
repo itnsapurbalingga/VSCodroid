@@ -79,6 +79,11 @@ cp -L "$CLI_SRC" "$PACK_ASSETS/usr/bin/bansos-router"
 chmod +x "$PACK_ASSETS/usr/bin/bansos-router"
 echo "  usr/bin/bansos-router"
 
+mkdir -p "$PACK_ASSETS/usr/share/doc/bansos-router"
+cp -L "$TMP_TAR/package/LICENSE" "$PACK_ASSETS/usr/share/doc/bansos-router/LICENSE"
+cp -L "$TMP_TAR/package/THIRD-PARTY-NOTICES" "$PACK_ASSETS/usr/share/doc/bansos-router/THIRD-PARTY-NOTICES"
+echo "  usr/share/doc/bansos-router/LICENSE"
+
 echo ""
 echo "Writing toolchain_bansos.json..."
 python3 -I - "$PACK_ASSETS" "$BANSOS_VERSION" <<'PYEOF'
@@ -95,7 +100,7 @@ manifest = {
     "pathDirs": ["usr/bin"],
     "launchers": {},
     "libs": [],
-    "ownedPaths": ["usr/bin/bansos-router"],
+    "ownedPaths": ["usr/bin/bansos-router", "usr/share/doc/bansos-router"],
 }
 with open(os.path.join(pack, "toolchain_bansos.json"), "w") as f:
     json.dump(manifest, f, indent=4)

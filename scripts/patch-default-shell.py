@@ -240,6 +240,13 @@ FORMS = (
          b"SHELL = " + TERMUX_SH,
          b"SHELL = " + ANDROID_SH,
          b""),
+    # A shell script's shebang. It is a standalone text line, so a plain
+    # rewrite is correct and the length may change; the pad is empty for the
+    # same reason as the Python and Ruby rows.
+    Form("shebang",
+         b"#!" + TERMUX_SH,
+         b"#!" + ANDROID_SH,
+         b""),
 )
 
 for _form in FORMS:

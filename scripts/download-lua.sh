@@ -16,7 +16,7 @@ WORK_DIR="$ROOT_DIR/toolchains/termux-packages"
 . "$SCRIPT_DIR/lib/termux-packages.sh"
 
 REQUIRED_PACKAGES=(
-    lua
+    lua54
     # Not a component that ships: it carries usr/share/LICENSES, the shared
     # licence texts lua's copyright symlink may point at. See
     # termux_copy_notices in scripts/lib/termux-packages.sh.
@@ -25,12 +25,12 @@ REQUIRED_PACKAGES=(
 
 get_sonames() {
     case "$1" in
-        lua) echo "liblua.so" ;;
-        *)   echo "" ;;
+        lua54) echo "liblua5.4.so" ;;
+        *)     echo "" ;;
     esac
 }
 
-LIB_PACKAGES=(lua)
+LIB_PACKAGES=(lua54)
 
 echo "=== Downloading Lua Toolchain ==="
 echo ""
@@ -40,13 +40,13 @@ cd "$WORK_DIR"
 
 termux_fetch_index
 termux_resolve_packages resolved-lua.tsv "${REQUIRED_PACKAGES[@]}"
-LUA_VERSION="$(termux_pkg_version lua)"
+LUA_VERSION="$(termux_pkg_version lua54)"
 echo "  Lua version: $LUA_VERSION"
 
 termux_download_packages "${REQUIRED_PACKAGES[@]}"
 termux_extract_packages "${REQUIRED_PACKAGES[@]}"
 
-PKG_USR="extracted/lua/data/data/com.termux/files/usr"
+PKG_USR="extracted/lua54/data/data/com.termux/files/usr"
 
 echo ""
 echo "Placing Lua toolchain in asset pack..."
@@ -57,7 +57,7 @@ if [ ! -d "$PKG_USR/bin" ]; then
     echo "  ERROR: no bin directory in the lua package at $PKG_USR/bin" >&2
     exit 1
 fi
-if [ ! -f "$PKG_USR/bin/lua" ]; then
+if [ ! -f "$PKG_USR/bin/lua5.4" ]; then
     echo "  ERROR: required Lua launcher missing: $PKG_USR/bin/lua" >&2
     exit 1
 fi
@@ -108,8 +108,11 @@ echo "  Lua: ${BEFORE_SIZE}K -> ${AFTER_SIZE}K (saved $((BEFORE_SIZE - AFTER_SIZ
 
 echo ""
 echo "Pointing compiled-in default shells at /system/bin/sh..."
-python3 "$SCRIPT_DIR/patch-default-shell.py" \
-    "$PACK_ASSETS/usr/bin/lua"
+# The interpreter and its library name no shell; sweep anyway so a future
+# package that adds a Termux shebang cannot ship unreachable.
+while IFS= read -r -d '' f; do
+    python3 "$SCRIPT_DIR/patch-default-shell.py" "$f" || exit 1
+done < <(grep -rlZ --binary-files=text '/data/data/com.termux/files/usr/bin/sh' "$PACK_ASSETS" 2>/dev/null)
 
 termux_copy_notices "$PACK_ASSETS/usr" "${REQUIRED_PACKAGES[@]}"
 
@@ -132,23 +135,19 @@ done
 BINARIES+=']'
 SCRIPT_WRAPPERS+='}'
 
-OWNED_PATHS="\"usr/share/doc/lua\""
+OWNED_PATHS=""
 cat > "$PACK_ASSETS/toolchain_lua.json" << EOF
 {
     "name": "lua",
     "displayName": "Lua",
     "version": "$LUA_VERSION",
     "binaries": $BINARIES,
-    "env": {
-        "LUA_PATH": "\$FILESDIR/usr/share/lua/5.4/?.lua;\$FILESDIR/usr/lib/lua/5.4/?.lua;;",
-        "LUA_CPATH": "\$FILESDIR/usr/lib/lua/5.4/?.so;;"
-    },
+    "env": {},
     "pathDirs": ["usr/bin"],
-    "installRoot": "usr/lib/lua",
     "ownedPaths": [$OWNED_PATHS],
-    "libs": ["liblua.so"],
+    "libs": ["liblua5.4.so"],
     "scriptWrappers": {
-        "interpreter": "lua",
+        "interpreter": "lua5.4",
         "scripts": $SCRIPT_WRAPPERS
     }
 }
@@ -200,7 +199,7 @@ echo "  none"
 echo ""
 echo "=== Lua Toolchain Size Summary ==="
 echo "  Asset pack: $(du -sh "$PACK_ASSETS" | cut -f1) total"
-echo "  lua binary: $(du -sh "$PACK_ASSETS/usr/bin/lua" 2>/dev/null | cut -f1)"
+echo "  lua binary: $(du -sh "$PACK_ASSETS/usr/bin/lua5.4" 2>/dev/null | cut -f1)"
 echo ""
 
 echo "=== Lua download complete ==="

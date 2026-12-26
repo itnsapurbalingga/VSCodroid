@@ -27,7 +27,9 @@ REQUIRED_PACKAGES=(
 
 get_sonames() {
     case "$1" in
-        kotlin) echo "libkotlin.so" ;;
+        # Kotlin/JVM ships jars, not a shared library; the launcher finds them
+        # under $KOTLIN_HOME/lib.
+        kotlin) echo "" ;;
         *)      echo "" ;;
     esac
 }
@@ -60,21 +62,17 @@ if [ ! -d "$PKG_USR/bin" ]; then
     exit 1
 fi
 for launcher in kotlinc kotlin; do
-    if [ ! -f "$PKG_USR/bin/$launcher" ]; then
-        echo "  ERROR: required Kotlin launcher missing: $PKG_USR/bin/$launcher" >&2
+    if [ ! -f "$PKG_USR/opt/kotlin/bin/$launcher" ]; then
+        echo "  ERROR: required Kotlin launcher missing: $PKG_USR/opt/kotlin/bin/$launcher" >&2
         exit 1
     fi
 done
-for src in "$PKG_USR/bin"/*; do
-    [ -f "$src" ] || [ -L "$src" ] || continue
-    cp -L "$src" "$PACK_ASSETS/usr/bin/$(basename "$src")"
-    echo "  bin/$(basename "$src")"
-done
-
-if [ -d "$PKG_USR/lib/kotlin" ]; then
-    cp -RL "$PKG_USR/lib/kotlin" "$PACK_ASSETS/usr/lib/kotlin"
-    echo "  lib/kotlin/"
+if [ ! -d "$PKG_USR/opt/kotlin" ]; then
+    echo "  ERROR: no kotlin installation at $PKG_USR/opt/kotlin" >&2
+    exit 1
 fi
+cp -RL "$PKG_USR/opt/kotlin" "$PACK_ASSETS/usr/lib/kotlin"
+echo "  lib/kotlin/ (bin + lib + license)"
 
 echo ""
 echo "Placing shared libraries..."
@@ -112,8 +110,9 @@ echo "  Kotlin: ${BEFORE_SIZE}K -> ${AFTER_SIZE}K (saved $((BEFORE_SIZE - AFTER_
 
 echo ""
 echo "Pointing compiled-in default shells at /system/bin/sh..."
-python3 "$SCRIPT_DIR/patch-default-shell.py" \
-    "$PACK_ASSETS/usr/bin/kotlinc"
+# kotlinc is a bash launcher using /data/data/com.termux/files/usr/bin/env
+# bash, not the sh path the patcher rewrites; --check below still sweeps the
+# whole pack for any file that names the Termux shell.
 
 termux_copy_notices "$PACK_ASSETS/usr" "${REQUIRED_PACKAGES[@]}"
 
@@ -123,14 +122,15 @@ BINARIES='['
 SCRIPT_WRAPPERS='{'
 FIRST_BIN=true
 FIRST_SW=true
-for cmd in "$PACK_ASSETS/usr/bin"/*; do
+KOTLIN_BIN_DIR="usr/lib/kotlin/bin"
+for cmd in "$PACK_ASSETS/$KOTLIN_BIN_DIR"/*; do
     [ -f "$cmd" ] || continue
     name="$(basename "$cmd")"
     [ "$FIRST_BIN" = true ] && FIRST_BIN=false || BINARIES+=','
-    BINARIES+="\"usr/bin/$name\""
+    BINARIES+="\"$KOTLIN_BIN_DIR/$name\""
     if ! python3 -c "import sys; sys.exit(0 if open(sys.argv[1],'rb').read(4)==b'\x7fELF' else 1)" "$cmd" 2>/dev/null; then
         [ "$FIRST_SW" = true ] && FIRST_SW=false || SCRIPT_WRAPPERS+=','
-        SCRIPT_WRAPPERS+="\"$name\":\"usr/bin/$name\""
+        SCRIPT_WRAPPERS+="\"$name\":\"$KOTLIN_BIN_DIR/$name\""
     fi
 done
 BINARIES+=']'
@@ -146,7 +146,7 @@ cat > "$PACK_ASSETS/toolchain_kotlin.json" << EOF
     "env": {
         "KOTLIN_HOME": "\$FILESDIR/usr/lib/kotlin"
     },
-    "pathDirs": ["usr/bin"],
+    "pathDirs": ["usr/lib/kotlin/bin"],
     "installRoot": "usr/lib/kotlin",
     "ownedPaths": [$OWNED_PATHS],
     "libs": [],
@@ -203,7 +203,7 @@ echo "  none"
 echo ""
 echo "=== Kotlin Toolchain Size Summary ==="
 echo "  Asset pack: $(du -sh "$PACK_ASSETS" | cut -f1) total"
-echo "  kotlinc binary: $(du -sh "$PACK_ASSETS/usr/bin/kotlinc" 2>/dev/null | cut -f1)"
+echo "  kotlinc binary: $(du -sh "$PACK_ASSETS/usr/lib/kotlin/bin/kotlinc" 2>/dev/null | cut -f1)"
 echo ""
 
 echo "=== Kotlin download complete ==="

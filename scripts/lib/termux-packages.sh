@@ -305,6 +305,14 @@ termux_copy_notices() {
                 *) continue ;;
             esac
             mkdir -p "$dst"
+            if [ -d "$file" ]; then
+                # A package may ship its notices in a directory (rust's
+                # share/doc/rust/licenses); cp without -R would omit it and,
+                # under set -e, abort the whole copy.
+                cp -R "$file" "$dst/"
+                copied=$((copied + 1))
+                continue
+            fi
             if [ -L "$file" ]; then
                 link="$(readlink "$file")"
                 target="$shared/$(basename "$link")"
@@ -326,10 +334,70 @@ termux_copy_notices() {
             echo "  $pkg: share/doc holds no notice file"
             continue
         fi
-        total_bytes=$((total_bytes + $(cat "$dst"/* | wc -c | tr -d ' ')))
+        # -type f: the notice tree can hold a directory (rust ships share/doc/rust/licenses),
+        # and cat on it would fail under pipefail and abort the copy.
+        total_bytes=$((total_bytes + $(find "$dst" -type f -exec cat {} + | wc -c | tr -d ' ')))
         echo "  $pkg: $copied file(s)"
     done
     echo "  share/doc total: $((total_bytes / 1024)) KiB"
+}
+
+# Copies a package's whole usr tree (bin, lib recursively, share) into the
+# pack, not just its launcher: opencode's payload is usr/lib/opencode and its
+# dependencies bring their own bins and libs, so copying usr/bin alone would
+# ship a script that execs files the pack does not contain. The caller removes
+# the base APK's duplicates afterwards with termux_drop_base_overlaps.
+termux_copy_package_usr() {
+    termux_require_work_dir || return 1
+    local pkg="$1" dest="$2"
+    local pkg_usr="extracted/$pkg/data/data/com.termux/files/usr"
+    local sub
+    if [ ! -d "$pkg_usr" ]; then
+        echo "  ERROR: $pkg has no usr directory at $pkg_usr" >&2
+        return 1
+    fi
+    for sub in bin lib share; do
+        [ -d "$pkg_usr/$sub" ] || continue
+        mkdir -p "$dest/$sub"
+        # -a keeps symlinks intact so a dangling one (libc++'s copyright
+        # points into termux-licenses, which may not be copied yet) does not
+        # abort the copy; they are resolved or dropped below.
+        cp -a "$pkg_usr/$sub/." "$dest/$sub/"
+    done
+    # The pack cannot carry a symlink, and a dangling one would be worse than
+    # its absence: resolve the live ones to real files/directories and drop
+    # the rest, so termux_copy_notices can replace the notice symlinks with
+    # the real licence text afterwards.
+    while IFS= read -r -d '' link; do
+        if [ -e "$link" ]; then
+            tmp="${link}.resolved"
+            if cp -RL "$link" "$tmp" 2>/dev/null; then
+                rm -f "$link"
+                mv "$tmp" "$link"
+            else
+                rm -f "$tmp"
+                rm -f "$link"
+            fi
+        else
+            rm -f "$link"
+        fi
+    done < <(find "$dest" -type l -print0)
+    echo "  $pkg: usr tree placed"
+}
+
+# Removes pack files the base APK already ships at the same path. The pack must
+# not repeat them (the download scripts check this), the app resolves them from
+# the base, and leaving the copies would shadow it. Run after every package has
+# been copied, once per pack.
+termux_drop_base_overlaps() {
+    local dest="$1" base="$2" rel dropped=0
+    while IFS= read -r rel; do
+        if [ -e "$base/$rel" ] || [ -L "$base/$rel" ]; then
+            rm -f "$dest/$rel"
+            dropped=$((dropped + 1))
+        fi
+    done < <(cd "$dest" && find bin lib share -type f 2>/dev/null)
+    echo "  base overlaps removed: $dropped"
 }
 
 # Unpacks each package into $WORK_DIR/extracted/<package>, fresh every run.
