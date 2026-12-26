@@ -104,6 +104,6 @@ echo
 echo "========================================="
 echo "  Build complete"
 echo "  Deploy: ./scripts/deploy.sh"
-echo "  Optional toolchains: ./scripts/download-{codex,copilot,cpp,java,ruby}.sh"
-echo "  Prepared, not yet in the catalog: ./scripts/download-{bansos,go,kotlin,lua,opencode,perl,powershell,rust}.sh"
+echo "  Toolchains in the catalog: ./scripts/download-{bansos,codex,cpp,copilot,java,kotlin,lua,opencode,perl,powershell,ruby,rust}.sh"
+echo "  Retired, not cataloged (its script still works): ./scripts/download-go.sh"
 echo "========================================="

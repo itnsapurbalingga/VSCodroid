@@ -12,7 +12,7 @@
 > Building from source is not a preference: the pre-built server on Microsoft's update CDN carries
 > licence terms that do not permit modifying and redistributing it, so
 > `scripts/verify-server-tree.py` fails any tree whose `LICENSE.txt` is not the MIT one. And the
-> on-demand toolchains are **Ruby, Java 25, C/C++, Codex, and GitHub Copilot Chat, those five**
+> on-demand toolchains are **Ruby, Java 25, C/C++, Codex, GitHub Copilot Chat, bansos-router, Kotlin, Lua, OpenCode, Perl, PowerShell, and Rust**
 > (`android/app/src/main/kotlin/com/vscodroid/setup/ToolchainRegistry.kt`,
 > `android/settings.gradle.kts`): Rust has no Gradle module, no asset pack and no registry
 > entry. Where this document and the code disagree, the code wins. `CONTRIBUTING.md` is
@@ -135,7 +135,7 @@ Developers increasingly work across multiple devices, yet Android (the world's m
 
 | Feature | Description | Milestone |
 |---------|-------------|-----------|
-| On-demand Toolchains | Ruby, Java 25 and C/C++, chosen in the Language Picker, and Codex and GitHub Copilot Chat, added from the Toolchains screen: Play Asset Delivery on Play installs, ZIPs from GitHub Releases otherwise | M3 |
+| On-demand Toolchains | Ruby, Java 25, C/C++, Codex, GitHub Copilot Chat, bansos-router, Kotlin, Lua, OpenCode, Perl, PowerShell, and Rust, chosen in the Language Picker (with Codex and GitHub Copilot Chat also from the Toolchains screen), added from the Toolchains screen: Play Asset Delivery on Play installs, ZIPs from GitHub Releases otherwise | M3 |
 | Language Picker | First-run UI for selecting which toolchains to install | M3 |
 | Package Manager | `vscodroid pkg install <package>`, not built; on the post-release roadmap | Post-release |
 | Pre-bundled Extensions | Themes, icon packs, language basics offline | M3 |

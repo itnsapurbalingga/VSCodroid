@@ -1879,7 +1879,7 @@ is intact, not that it is the right tarball.
 
 Toolchains are declared in Kotlin, in `ToolchainRegistry.available`, and both the first-run picker
 and the manage screen are built from that list, the picker leaving out an entry that sets
-`offeredInPicker = false`. Five are shipped, Ruby, Java 25, C/C++, Codex and GitHub Copilot Chat:
+`offeredInPicker = false`. Twelve are shipped, Ruby, Java 25, C/C++, Codex, GitHub Copilot Chat, bansos-router, Kotlin, Lua, OpenCode, Perl, PowerShell, and Rust:
 
 ```kotlin
 ToolchainInfo(
@@ -1903,6 +1903,8 @@ no command; `codex` is a launcher the app writes beside the exec table (`addCode
 engine has to start through the loader with the exec interceptor and `libselfexe.so` preloaded.
 
 The fifth is `toolchain_copilot`, the GitHub Copilot Chat extension packaged from the built Code - OSS tree. Like `toolchain_codex`, it sets `offeredInPicker = false` and is offered only on the Toolchains screen.
+
+The remaining seven are `toolchain_bansos` (a Node.js CLI, manage-screen only), `toolchain_kotlin`, `toolchain_lua`, `toolchain_opencode` (manage-screen only), `toolchain_perl`, `toolchain_powershell` (manage-screen only) and `toolchain_rust`. They follow the same registry entries and extraction flow; the three non-language tools set `offeredInPicker = false`, and the four languages are offered in the first-run picker.
 
 The first two are an interpreter and a JVM, and for a long time that was a constraint rather than a
 preference. A toolchain whose compiler forks its own assembler and linker cannot work from a start
@@ -1942,9 +1944,18 @@ include(":toolchain_java")
 include(":toolchain_cpp")
 include(":toolchain_codex")
 include(":toolchain_copilot")
+include(":toolchain_bansos")
+include(":toolchain_kotlin")
+include(":toolchain_lua")
+include(":toolchain_opencode")
+include(":toolchain_perl")
+include(":toolchain_powershell")
+include(":toolchain_rust")
 
 // app/build.gradle.kts
-assetPacks += listOf(":toolchain_ruby", ":toolchain_java", ":toolchain_cpp", ":toolchain_codex", ":toolchain_copilot")
+assetPacks += listOf(":toolchain_ruby", ":toolchain_java", ":toolchain_cpp", ":toolchain_codex", ":toolchain_copilot",
+    ":toolchain_bansos", ":toolchain_kotlin", ":toolchain_lua",
+    ":toolchain_opencode", ":toolchain_perl", ":toolchain_powershell", ":toolchain_rust")
 ```
 
 Each asset pack module:
@@ -1986,7 +1997,7 @@ again on the next launch. It offers the entries of `ToolchainRegistry.available`
 `offeredInPicker`:
 
 ```kotlin
-val toolchains = ToolchainRegistry.available.filter { it.offeredInPicker }   // toolchain_ruby, toolchain_java, toolchain_cpp
+val toolchains = ToolchainRegistry.available.filter { it.offeredInPicker }   // toolchain_ruby, toolchain_java, toolchain_cpp, toolchain_kotlin, toolchain_lua, toolchain_perl, toolchain_rust; the other five (toolchain_codex, toolchain_copilot, toolchain_bansos, toolchain_opencode, toolchain_powershell) set offeredInPicker = false
 
 fun onUserConfirmed(selected: List<ToolchainInfo>) {
     // Queue them; downloads run one at a time, driven by COMPLETED/FAILED

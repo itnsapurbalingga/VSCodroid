@@ -101,16 +101,17 @@ object ToolchainRegistry {
      * [ToolchainManager.removeRetiredToolchainsSync]: installs that already
      * have it lose their Remove button along with the entry, so they are swept.
      *
-     * Eight further packs (bansos, go, kotlin, lua, opencode, perl, powershell,
-     * rust) have download scripts and asset-pack modules prepared but are not
-     * listed here. Their payloads are not built and their sizes are placeholders,
-     * so offering them would quote a free-space figure the install has not
-     * measured. Go is additionally retired in [RETIRED_TOOLCHAINS]: it forks
-     * the compiler and linker, which the app's SELinux domain refuses to
-     * execute. Activating one means running its download script, taking the
-     * sizes `package-toolchains.sh` prints, and adding it to
-     * `settings.gradle.kts` and `app/build.gradle.kts` in the same change; the
-     * catalog tests compare those three lists and fail otherwise.
+     * The catalog carries the five original packs plus seven more
+     * (bansos, kotlin, lua, opencode, perl, powershell, rust), whose download
+     * scripts and asset-pack modules were prepared earlier and whose payloads
+     * are now built and measured; the sizes above are what
+     * `package-toolchains.sh` prints. Go is retired separately in
+     * [RETIRED_TOOLCHAINS]: it forks the compiler and linker, which the
+     * app's SELinux domain refuses to execute, and it is not listed here
+     * either. Activating a pack means running its download script, taking
+     * the sizes `package-toolchains.sh` prints, and adding it to
+     * `settings.gradle.kts` and `app/build.gradle.kts` in the same change;
+     * the catalog tests compare those three lists and fail otherwise.
      */
     val available = listOf(
         ToolchainInfo(
@@ -212,6 +213,87 @@ object ToolchainRegistry {
             downloadSize = 9_000_000,
             downloadUrl = "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_copilot.zip",
             offeredInPicker = false,
+        ),
+        ToolchainInfo(
+            packName = "toolchain_bansos",
+            displayName = "bansos-router",
+            shortLabel = "bansos",
+            descriptionRes = R.string.toolchain_bansos_description,
+            // Measured from the Termux bansos-router 0.6.7 pack: usr/ is 393,216 bytes
+            // in 4 KiB blocks across one file, and the ZIP is 101,450 bytes.
+            estimatedSize = 405_000,
+            downloadSize = 105_000,
+            downloadUrl = "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_bansos.zip",
+            offeredInPicker = false,
+        ),
+        ToolchainInfo(
+            packName = "toolchain_kotlin",
+            displayName = "Kotlin",
+            shortLabel = "Kotlin",
+            descriptionRes = R.string.toolchain_kotlin_description,
+            // Measured from the Termux kotlin pack: usr/ is 99,536,896 bytes in 4 KiB
+            // blocks, and the ZIP is 91,398,068 bytes.
+            estimatedSize = 103_000_000,
+            downloadSize = 95_000_000,
+            downloadUrl = "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_kotlin.zip",
+        ),
+        ToolchainInfo(
+            packName = "toolchain_lua",
+            displayName = "Lua",
+            shortLabel = "Lua",
+            descriptionRes = R.string.toolchain_lua_description,
+            // Measured from the Termux lua54 pack: usr/ is 651,264 bytes in 4 KiB
+            // blocks, and the ZIP is 301,898 bytes.
+            estimatedSize = 672_000,
+            downloadSize = 312_000,
+            downloadUrl = "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_lua.zip",
+        ),
+        ToolchainInfo(
+            packName = "toolchain_opencode",
+            displayName = "OpenCode",
+            shortLabel = "OpenCode",
+            descriptionRes = R.string.toolchain_opencode_description,
+            // Measured from the Termux opencode 2.6.7 pack: usr/ is 367,976,448 bytes
+            // in 4 KiB blocks, and the ZIP is 179,128,470 bytes.
+            estimatedSize = 379_000_000,
+            downloadSize = 185_000_000,
+            downloadUrl = "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_opencode.zip",
+            offeredInPicker = false,
+        ),
+        ToolchainInfo(
+            packName = "toolchain_perl",
+            displayName = "Perl",
+            shortLabel = "Perl",
+            descriptionRes = R.string.toolchain_perl_description,
+            // Measured from the Termux perl 5.44.0-1 pack: usr/ is 65,433,600 bytes in
+            // 4 KiB blocks, and the ZIP is 17,022,562 bytes.
+            estimatedSize = 68_000_000,
+            downloadSize = 18_000_000,
+            downloadUrl = "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_perl.zip",
+        ),
+        ToolchainInfo(
+            packName = "toolchain_powershell",
+            displayName = "PowerShell",
+            shortLabel = "PowerShell",
+            descriptionRes = R.string.toolchain_powershell_description,
+            // Measured from the Termux powershell 7.7.1-1 pack: usr/ is 263,569,408
+            // bytes in 4 KiB blocks, and the ZIP is 94,544,388 bytes.
+            estimatedSize = 272_000_000,
+            downloadSize = 98_000_000,
+            downloadUrl = "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_powershell.zip",
+            offeredInPicker = false,
+        ),
+        ToolchainInfo(
+            packName = "toolchain_rust",
+            displayName = "Rust",
+            shortLabel = "Rust",
+            descriptionRes = R.string.toolchain_rust_description,
+            // Measured from the Termux rust pack: usr/ is 862,924,800 bytes in 4 KiB
+            // blocks, and the ZIP is 289,151,838 bytes. The pack is built and
+            // activated in this change.
+            estimatedSize = 889_000_000,
+            downloadSize = 298_000_000,
+            downloadUrl = "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_rust.zip",
         ),
     )
 

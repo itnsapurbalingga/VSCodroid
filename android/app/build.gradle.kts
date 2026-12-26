@@ -520,7 +520,9 @@ android {
     }
 
     // On-demand toolchain asset packs (Play Asset Delivery)
-    assetPacks += listOf(":toolchain_ruby", ":toolchain_java", ":toolchain_cpp", ":toolchain_codex", ":toolchain_copilot")
+    assetPacks += listOf(":toolchain_ruby", ":toolchain_java", ":toolchain_cpp", ":toolchain_codex", ":toolchain_copilot",
+        ":toolchain_bansos", ":toolchain_kotlin", ":toolchain_lua",
+        ":toolchain_opencode", ":toolchain_perl", ":toolchain_powershell", ":toolchain_rust")
 
     bundle {
         language {

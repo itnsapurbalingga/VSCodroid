@@ -1931,7 +1931,7 @@ flowchart TD
 ```
 
 > [!NOTE]
-> **Package Manager** (`vscodroid pkg`) was originally scoped for M5 but has been deferred to the **Post-Release Roadmap**. Similarly, **Rust** and **C/C++ (Clang)** toolchains were deferred to Post-Release; M5 focused on Go, Ruby, and Java only. What ships today is Ruby, Java 25, C/C++ and Codex (`ToolchainRegistry.kt`): Go shipped and was withdrawn on 2026-08-18, Java moved from 17 to 21 in 1.6.0 and to 25 in 1.8.0, C/C++ shipped as `toolchain_cpp` (see section 7.5 of the technical specification), and Codex was added in #609 and #610 as a pack the first-run picker does not offer. Rust has not shipped. Toolchain compatibility verification and the APK size check have been moved to M6 (Release) where they logically belong as verification/release activities.
+> **Package Manager** (`vscodroid pkg`) was originally scoped for M5 but has been deferred to the **Post-Release Roadmap**. Similarly, **Rust** and **C/C++ (Clang)** toolchains were deferred to Post-Release; M5 focused on Go, Ruby, and Java only. What ships today is Ruby, Java 25, C/C++, Codex, GitHub Copilot Chat, bansos-router, Kotlin, Lua, OpenCode, Perl, PowerShell, and Rust (`ToolchainRegistry.kt`): Go shipped and was withdrawn on 2026-08-18, Java moved from 17 to 21 in 1.6.0 and to 25 in 1.8.0, C/C++ shipped as `toolchain_cpp` (see section 7.5 of the technical specification), and Codex was added in #609 and #610 as a pack the first-run picker does not offer. The rest joined in the catalog expansion, Rust included. Toolchain compatibility verification and the APK size check have been moved to M6 (Release) where they logically belong as verification/release activities.
 
 ---
 
@@ -2046,7 +2046,7 @@ android/settings.gradle.kts         (register asset pack modules)
 ```
 
 > [!NOTE]
-> M5 focuses on **Go, Ruby, and Java** only. Additional toolchains (Rust ~100 MB, C/C++ Clang ~84 MB) are deferred to the **Post-Release Roadmap** and will use the same Play Asset Delivery pipeline. C/C++ was built that way afterwards as `toolchain_cpp`, with its own `scripts/download-cpp.sh`; `ToolchainRegistry.kt` records 280 MB unpacked and an 81 MB ZIP for it. Go shipped and was withdrawn on 2026-08-18, Java is OpenJDK 25 since 1.8.0, and Codex is a fourth pack; `ToolchainRegistry.kt` is the list of what ships.
+> M5 focuses on **Go, Ruby, and Java** only. Additional toolchains (Rust ~100 MB, C/C++ Clang ~84 MB) are deferred to the **Post-Release Roadmap** and will use the same Play Asset Delivery pipeline. C/C++ was built that way afterwards as `toolchain_cpp`, with its own `scripts/download-cpp.sh`; `ToolchainRegistry.kt` records 280 MB unpacked and an 81 MB ZIP for it. Go shipped and was withdrawn on 2026-08-18, Java is OpenJDK 25 since 1.8.0, Codex is a fourth pack, and bansos-router, Kotlin, Lua, OpenCode, Perl, PowerShell and Rust joined in the catalog expansion; `ToolchainRegistry.kt` is the list of what ships.
 
 **Implementation steps**:
 

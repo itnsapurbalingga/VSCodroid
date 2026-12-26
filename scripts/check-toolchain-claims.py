@@ -148,6 +148,14 @@ PACK_SPELLINGS = {
     "toolchain_cpp": r"C/C\+\+",
     "toolchain_codex": r"\bCodex\b",
     "toolchain_copilot": r"(?:GitHub\s+)?Copilot(?:\s+Chat)?\b",
+    "toolchain_bansos": r"\bbansos\b",
+    "toolchain_go": r"\bGo\b",
+    "toolchain_kotlin": r"\bKotlin\b",
+    "toolchain_lua": r"\bLua\b",
+    "toolchain_opencode": r"\bOpenCode\b",
+    "toolchain_perl": r"\bPerl\b",
+    "toolchain_powershell": r"\bPowerShell\b",
+    "toolchain_rust": r"\bRust\b",
 }
 
 PACK_LIST_DOCS = list(dict.fromkeys([
