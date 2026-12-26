@@ -19,6 +19,9 @@ WORK_DIR="$ROOT_DIR/toolchains/termux-packages"
 
 REQUIRED_PACKAGES=(
     perl
+    # Depends on libandroid-utimes for the Android clock syscalls. The
+    # downloader fetches only the listed packages, so it must be listed.
+    libandroid-utimes
     # Not a component that ships: it carries usr/share/LICENSES, the shared
     # licence texts perl's copyright symlink may point at. See
     # termux_copy_notices in scripts/lib/termux-packages.sh.
@@ -28,11 +31,13 @@ REQUIRED_PACKAGES=(
 get_sonames() {
     case "$1" in
         perl) echo "libperl.so" ;;
+        # libandroid-utimes is a separate package and perl links it.
+        libandroid-utimes) echo "libandroid-utimes.so" ;;
         *)    echo "" ;;
     esac
 }
 
-LIB_PACKAGES=(perl)
+LIB_PACKAGES=(perl libandroid-utimes)
 
 echo "=== Downloading Perl Toolchain ==="
 echo ""
@@ -100,6 +105,63 @@ for pkg in "${LIB_PACKAGES[@]}"; do
     done
 done
 
+# The .deb's libandroid-utimes.so is linked against 4 KB pages, which Android 16
+# does not allow; verify-android-elf.py refuses the pack otherwise. The library
+# is three symbols over utimensat, so rebuild it from the source Termux's own
+# build.sh pins, with the app's 16 KB linker flags. The tarball carries the same
+# digest build.sh records, so a moved upstream tarball is refused instead of
+# silently rebuilt from a different source.
+UTIMES_VERSION=0.4
+UTIMES_URL="https://github.com/termux/libandroid-utimes/archive/refs/tags/v${UTIMES_VERSION}.tar.gz"
+UTIMES_SHA256=579dd000d084e2647d7b907d3c4ef2c46c8cda703e371ed1df32f4dd0366e25d
+UTIMES_TAR="$WORK_DIR/libandroid-utimes-v${UTIMES_VERSION}.tar.gz"
+UTIMES_SRC="$WORK_DIR/libandroid-utimes-src"
+
+if [ -z "${ANDROID_NDK_HOME:-${ANDROID_NDK_ROOT:-}}" ]; then
+    if [ -n "${ANDROID_HOME:-}" ] && [ -d "$ANDROID_HOME/ndk" ]; then
+        ANDROID_NDK_HOME="$(ls -d "$ANDROID_HOME/ndk/"* 2>/dev/null | sort -V | tail -1)"
+    elif [ -d "$HOME/Library/Android/sdk/ndk" ]; then
+        ANDROID_NDK_HOME="$(ls -d "$HOME/Library/Android/sdk/ndk/"* 2>/dev/null | sort -V | tail -1)"
+    fi
+fi
+if [ -z "${ANDROID_NDK_HOME:-}" ] || [ ! -d "$ANDROID_NDK_HOME" ]; then
+    echo "  ERROR: Android NDK is required to rebuild libandroid-utimes.so with" >&2
+    echo "         16 KB pages. Set ANDROID_NDK_HOME or ANDROID_NDK_ROOT." >&2
+    exit 1
+fi
+HOST_TAG="$(uname -s | tr '[:upper:]' '[:lower:]')-$(uname -m)"
+NDK_BIN="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/$HOST_TAG/bin"
+# Google ships no darwin-arm64 host toolchain; on Apple Silicon the x86_64 one
+# runs under Rosetta.
+[ -d "$NDK_BIN" ] || NDK_BIN="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/darwin-x86_64/bin"
+[ -d "$NDK_BIN" ] || { echo "  ERROR: no NDK toolchain at $NDK_BIN" >&2; exit 1; }
+CC="$NDK_BIN/aarch64-linux-android29-clang"
+STRIP="$NDK_BIN/llvm-strip"
+if [ ! -x "$CC" ] || [ ! -x "$STRIP" ]; then
+    echo "  ERROR: no aarch64 clang or llvm-strip in $NDK_BIN" >&2
+    exit 1
+fi
+
+if [ ! -f "$UTIMES_TAR" ]; then
+    curl -L --fail --show-error --retry 6 -o "$UTIMES_TAR" "$UTIMES_URL"
+fi
+actual=$( (sha256sum "$UTIMES_TAR" 2>/dev/null || shasum -a 256 "$UTIMES_TAR") | cut -d' ' -f1)
+if [ "$actual" != "$UTIMES_SHA256" ]; then
+    echo "  ERROR: libandroid-utimes v${UTIMES_VERSION} does not match the pinned digest" >&2
+    echo "    pinned: $UTIMES_SHA256" >&2
+    echo "    file  : $actual" >&2
+    exit 1
+fi
+rm -rf "$UTIMES_SRC"
+mkdir -p "$UTIMES_SRC"
+tar xzf "$UTIMES_TAR" -C "$UTIMES_SRC" --strip-components=1
+"$CC" -O2 -fPIC -shared "$UTIMES_SRC/sys_time.c" \
+    -o "$WORK_DIR/libandroid-utimes.so" \
+    -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384
+"$STRIP" --strip-unneeded "$WORK_DIR/libandroid-utimes.so"
+cp -f "$WORK_DIR/libandroid-utimes.so" "$PACK_ASSETS/usr/lib/libandroid-utimes.so"
+echo "  libandroid-utimes.so rebuilt ($(du -sh "$WORK_DIR/libandroid-utimes.so" | cut -f1), 16 KB-aligned)"
+
 echo ""
 echo "Stripping unnecessary files..."
 BEFORE_SIZE=$(du -sk "$PACK_ASSETS/usr" | cut -f1)
@@ -110,8 +172,15 @@ echo "  Perl: ${BEFORE_SIZE}K -> ${AFTER_SIZE}K (saved $((BEFORE_SIZE - AFTER_SI
 
 echo ""
 echo "Pointing compiled-in default shells at /system/bin/sh..."
-python3 "$SCRIPT_DIR/patch-default-shell.py" \
-    "$PACK_ASSETS/usr/bin/perl"
+# perl's ELF keeps the path in libperl.so; its generated config files spell it
+# as a macro or a build argument, which the binary patcher does not rewrite.
+perl_tree="$PACK_ASSETS/usr/lib/perl5"
+while IFS= read -r -d '' f; do
+    python3 "$SCRIPT_DIR/patch-default-shell.py" "$f" || exit 1
+done < <(find "$PACK_ASSETS/usr" -name 'libperl.so' -print0)
+while IFS= read -r -d '' f; do
+    sed -i 's#/data/data/com.termux/files/usr/bin/sh#/system/bin/sh#g' "$f"
+done < <(find "$perl_tree" \( -name 'config.h' -o -name 'Config_heavy.pl' \) -print0)
 
 termux_copy_notices "$PACK_ASSETS/usr" "${REQUIRED_PACKAGES[@]}"
 
@@ -148,7 +217,7 @@ cat > "$PACK_ASSETS/toolchain_perl.json" << EOF
     "pathDirs": ["usr/bin"],
     "installRoot": "usr/lib/perl5",
     "ownedPaths": [$OWNED_PATHS],
-    "libs": ["libperl.so"],
+    "libs": ["libperl.so", "libandroid-utimes.so"],
     "scriptWrappers": {
         "interpreter": "perl",
         "scripts": $SCRIPT_WRAPPERS

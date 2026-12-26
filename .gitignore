@@ -69,6 +69,22 @@ yarn-error.log*
 /android/toolchain_codex/src/main/assets/toolchain_codex.json
 /android/toolchain_copilot/src/main/assets/usr/
 /android/toolchain_copilot/src/main/assets/toolchain_copilot.json
+/android/toolchain_bansos/src/main/assets/usr/
+/android/toolchain_bansos/src/main/assets/toolchain_bansos.json
+/android/toolchain_go/src/main/assets/usr/
+/android/toolchain_go/src/main/assets/toolchain_go.json
+/android/toolchain_kotlin/src/main/assets/usr/
+/android/toolchain_kotlin/src/main/assets/toolchain_kotlin.json
+/android/toolchain_lua/src/main/assets/usr/
+/android/toolchain_lua/src/main/assets/toolchain_lua.json
+/android/toolchain_opencode/src/main/assets/usr/
+/android/toolchain_opencode/src/main/assets/toolchain_opencode.json
+/android/toolchain_perl/src/main/assets/usr/
+/android/toolchain_perl/src/main/assets/toolchain_perl.json
+/android/toolchain_powershell/src/main/assets/usr/
+/android/toolchain_powershell/src/main/assets/toolchain_powershell.json
+/android/toolchain_rust/src/main/assets/usr/
+/android/toolchain_rust/src/main/assets/toolchain_rust.json
 
 # ===== Toolchain Asset Pack build intermediates =====
 /android/toolchain_ruby/build/
@@ -76,6 +92,14 @@ yarn-error.log*
 /android/toolchain_cpp/build/
 /android/toolchain_codex/build/
 /android/toolchain_copilot/build/
+/android/toolchain_bansos/build/
+/android/toolchain_go/build/
+/android/toolchain_kotlin/build/
+/android/toolchain_lua/build/
+/android/toolchain_opencode/build/
+/android/toolchain_perl/build/
+/android/toolchain_powershell/build/
+/android/toolchain_rust/build/
 
 # ===== Bundletool (local AAB testing only) =====
 bundletool.jar

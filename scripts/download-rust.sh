@@ -21,20 +21,23 @@ WORK_DIR="$ROOT_DIR/toolchains/termux-packages"
 
 REQUIRED_PACKAGES=(
     rust
+    # rustc links libLLVM, and rust-lld is a symlink to the lld package's
+    # binary; both are separate Termux packages, not parts of rust.
+    lld
+    libllvm
+    # libLLVM links libffi and libxml2, which Termux ships as separate
+    # packages; the pack has to carry them or rustc cannot load its backend.
+    # librustc_driver also links libandroid-execinfo, likewise separate.
+    libffi
+    libxml2
+    libandroid-execinfo
     # Not a component that ships: it carries usr/share/LICENSES, the shared
     # licence texts rust's copyright symlink may point at. See
     # termux_copy_notices in scripts/lib/termux-packages.sh.
     termux-licenses
 )
 
-get_sonames() {
-    case "$1" in
-        rust) echo "librustc_driver.so libllvm.so" ;;
-        *)    echo "" ;;
-    esac
-}
-
-LIB_PACKAGES=(rust)
+LIB_PACKAGES=(rust libllvm libffi libxml2 libandroid-execinfo)
 
 echo "=== Downloading Rust Toolchain ==="
 echo ""
@@ -68,6 +71,12 @@ for launcher in rustc cargo rustdoc; do
     fi
 done
 for src in "$PKG_USR/bin"/*; do
+    if [ -L "$src" ] && [ ! -e "$src" ]; then
+        # rust-lld points at lld, which is a separate package; the pack
+        # carries no symlinks, so it is materialised below.
+        echo "  skip $(basename "$src") (dangling symlink; lld supplies it)"
+        continue
+    fi
     [ -f "$src" ] || [ -L "$src" ] || continue
     cp -L "$src" "$PACK_ASSETS/usr/bin/$(basename "$src")"
     echo "  bin/$(basename "$src")"
@@ -78,30 +87,64 @@ if [ -d "$PKG_USR/lib/rustlib" ]; then
     echo "  lib/rustlib/"
 fi
 
+# rust-lld is a symlink to lld in the same directory; the pack carries no
+# symlinks, so the real linker is placed under both names.
+if [ -f "extracted/lld/data/data/com.termux/files/usr/bin/lld" ]; then
+    cp -L "extracted/lld/data/data/com.termux/files/usr/bin/lld" "$PACK_ASSETS/usr/bin/lld"
+    cp -L "$PACK_ASSETS/usr/bin/lld" "$PACK_ASSETS/usr/bin/rust-lld"
+    echo "  bin/lld (and rust-lld)"
+fi
+
 echo ""
 echo "Placing shared libraries..."
+# rustc's driver and std are hashed by version, and Termux splits libLLVM's
+# dependencies (libffi, libxml2, libandroid-execinfo) into separate packages.
+# Copy every shared object each of them provides under the name the dynamic
+# linker asks for, without symlinks (the pack carries none). The name is not
+# always the file's own: a versioned soname (libxml2.so.16) is copied under
+# that name, the real file behind it (libxml2.so.16.1.4) is not a name anything
+# loads, and the unversioned libxml2.so beside it is a development symlink to
+# the soname. Rust's crates are symlinks into rustlib/... whose link name is the
+# soname their users name, so those are copied under their link names. A
+# symlink to a sibling file is skipped: its real file is copied under its own
+# name, and the alias is not what any DT_NEEDED names here.
 for pkg in "${LIB_PACKAGES[@]}"; do
-    sonames="$(get_sonames "$pkg")"
-    [ -z "$sonames" ] && continue
     pkg_lib_dir="extracted/$pkg/data/data/com.termux/files/usr/lib"
-    for soname in $sonames; do
-        src=""
-        if [ -f "$pkg_lib_dir/$soname" ] || [ -L "$pkg_lib_dir/$soname" ]; then
-            src="$pkg_lib_dir/$soname"
+    versioned_targets="$WORK_DIR/.so-targets-$pkg.txt"
+    : > "$versioned_targets"
+    for src in "$pkg_lib_dir"/*.so.*; do
+        [ -L "$src" ] || continue
+        readlink "$src" | awk -F/ '{print $NF}' >> "$versioned_targets"
+    done
+    for src in "$pkg_lib_dir"/*.so*; do
+        [ -f "$src" ] || continue
+        name="$(basename "$src")"
+        if [ -L "$src" ]; then
+            target="$(readlink "$src")"
+            case "$name" in
+                *.so.*)  # versioned soname: copy under the soname
+                    cp -L "$src" "$PACK_ASSETS/usr/lib/$name"
+                    echo "  lib/$name ($pkg)"
+                    ;;
+                *)
+                    case "$target" in
+                        */*)  # crate linked out of rustlib/: the link name is the soname
+                            cp -L "$src" "$PACK_ASSETS/usr/lib/$name"
+                            echo "  lib/$name ($pkg)"
+                            ;;
+                        *)    # alias to a sibling: the real file is copied under its name
+                            ;;
+                    esac
+                    ;;
+            esac
+        elif grep -qxF "$name" "$versioned_targets"; then
+            :  # real file behind a versioned soname; the soname is copied instead
         else
-            base_soname="$(echo "$soname" | sed 's/\.so\..*/\.so/')"
-            if [ "$base_soname" != "$soname" ] && ( [ -f "$pkg_lib_dir/$base_soname" ] || [ -L "$pkg_lib_dir/$base_soname" ] ); then
-                src="$pkg_lib_dir/$base_soname"
-            fi
-        fi
-        if [ -n "$src" ] && ( [ -f "$src" ] || [ -L "$src" ] ); then
-            cp -L "$src" "$PACK_ASSETS/usr/lib/$soname"
-            echo "  $soname ($(du -sh "$PACK_ASSETS/usr/lib/$soname" | cut -f1))"
-        else
-            echo "  ERROR: $soname not found in $pkg (looked in $pkg_lib_dir)" >&2
-            exit 1
+            cp -L "$src" "$PACK_ASSETS/usr/lib/$name"
+            echo "  lib/$name ($pkg)"
         fi
     done
+    rm -f "$versioned_targets"
 done
 
 echo ""
@@ -114,8 +157,11 @@ echo "  Rust: ${BEFORE_SIZE}K -> ${AFTER_SIZE}K (saved $((BEFORE_SIZE - AFTER_SI
 
 echo ""
 echo "Pointing compiled-in default shells at /system/bin/sh..."
-python3 "$SCRIPT_DIR/patch-default-shell.py" \
-    "$PACK_ASSETS/usr/bin/rustc"
+# rustc is static and names no shell, but rust-gdb/rust-gdbgui are shell
+# scripts with Termux shebangs; sweep the pack so none ships unreachable.
+while IFS= read -r -d '' f; do
+    python3 "$SCRIPT_DIR/patch-default-shell.py" "$f" || exit 1
+done < <(grep -rlZ --binary-files=text '/data/data/com.termux/files/usr/bin/sh' "$PACK_ASSETS" 2>/dev/null)
 
 termux_copy_notices "$PACK_ASSETS/usr" "${REQUIRED_PACKAGES[@]}"
 
@@ -138,6 +184,19 @@ done
 BINARIES+=']'
 SCRIPT_WRAPPERS+='}'
 
+LIBS='['
+FIRST_LIB=true
+# *.so*, not *.so: libxml2.so.16 is a real file whose name carries its
+# soname, and the manifest must list it or the attribution check calls the
+# pack unrecorded.
+for lib in "$PACK_ASSETS/usr/lib"/*.so*; do
+    [ -f "$lib" ] || continue
+    name="$(basename "$lib")"
+    [ "$FIRST_LIB" = true ] && FIRST_LIB=false || LIBS+=','
+    LIBS+="\"$name\""
+done
+LIBS+=']'
+
 OWNED_PATHS="\"usr/share/doc/rust\""
 cat > "$PACK_ASSETS/toolchain_rust.json" << EOF
 {
@@ -153,7 +212,7 @@ cat > "$PACK_ASSETS/toolchain_rust.json" << EOF
     "pathDirs": ["usr/bin"],
     "installRoot": "usr/lib/rustlib",
     "ownedPaths": [$OWNED_PATHS],
-    "libs": ["librustc_driver.so", "libllvm.so"],
+    "libs": $LIBS,
     "scriptWrappers": {
         "interpreter": "rustc",
         "scripts": $SCRIPT_WRAPPERS

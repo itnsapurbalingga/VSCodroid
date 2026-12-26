@@ -27,7 +27,10 @@ REQUIRED_PACKAGES=(
 
 get_sonames() {
     case "$1" in
-        golang) echo "libgo.so" ;;
+        # Go is statically linked: the toolchain ships no libgo.so, and the
+        # runtime's libc++_shared/libz come from the base APK. Requiring a
+        # soname the package does not carry made the placement step fail.
+        golang) echo "" ;;
         *)      echo "" ;;
     esac
 }
@@ -112,8 +115,11 @@ echo "  Go: ${BEFORE_SIZE}K -> ${AFTER_SIZE}K (saved $((BEFORE_SIZE - AFTER_SIZE
 
 echo ""
 echo "Pointing compiled-in default shells at /system/bin/sh..."
-python3 "$SCRIPT_DIR/patch-default-shell.py" \
-    "$PACK_ASSETS/usr/bin/go"
+# The toolchain binaries are static and name no shell, but its misc/ scripts
+# still carry Termux shebangs; sweep the pack so none ships unreachable.
+while IFS= read -r -d '' f; do
+    python3 "$SCRIPT_DIR/patch-default-shell.py" "$f" || exit 1
+done < <(grep -rlZ --binary-files=text '/data/data/com.termux/files/usr/bin/sh' "$PACK_ASSETS" 2>/dev/null)
 
 termux_copy_notices "$PACK_ASSETS/usr" "${REQUIRED_PACKAGES[@]}"
 
@@ -150,7 +156,7 @@ cat > "$PACK_ASSETS/toolchain_go.json" << EOF
     "pathDirs": ["usr/bin"],
     "installRoot": "usr/lib/go",
     "ownedPaths": [$OWNED_PATHS],
-    "libs": ["libgo.so"],
+    "libs": [],
     "scriptWrappers": {
         "interpreter": "go",
         "scripts": $SCRIPT_WRAPPERS
@@ -175,6 +181,12 @@ verify_object() {
     fi
 }
 while IFS= read -r obj; do
+    # .syso files are object archives for other build targets, not loadable
+    # ELF images; checking them as device binaries rejects valid cross-target
+    # objects (wrong e_machine, no 16 KB alignment).
+    case "$obj" in
+        *.syso) continue ;;
+    esac
     if [ "$(dd if="$obj" bs=4 count=1 2>/dev/null | od -An -tx1 | tr -d ' \n')" = "7f454c46" ]; then
         verify_object "$obj"
     fi

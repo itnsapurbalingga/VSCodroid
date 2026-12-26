@@ -664,7 +664,7 @@ def toolchain_notices():
             if path.is_symlink() or not path.is_file():
                 continue
             name = path.name.lower()
-            if name.startswith(("license", "licence", "copying", "notice")) or \
+            if name.startswith(("license", "licence", "copying", "notice", "copyright")) or \
                     name.endswith((".md", ".txt")) and "licen" in name:
                 found = True
                 break
