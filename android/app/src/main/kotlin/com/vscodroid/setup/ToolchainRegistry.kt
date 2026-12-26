@@ -126,7 +126,7 @@ object ToolchainRegistry {
             // pack the current rule makes: measure again before a release.
             estimatedSize = 41_000_000,
             downloadSize = 11_300_000,
-            downloadUrl = "https://github.com/rmyndharis/VSCodroid/releases/latest/download/toolchain_ruby.zip",
+            downloadUrl = "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_ruby.zip",
         ),
         ToolchainInfo(
             packName = "toolchain_java",
@@ -144,7 +144,7 @@ object ToolchainRegistry {
             // for a point release of openjdk-25, which Termux has made before.
             estimatedSize = 192_000_000,
             downloadSize = 70_000_000,
-            downloadUrl = "https://github.com/rmyndharis/VSCodroid/releases/latest/download/toolchain_java.zip",
+            downloadUrl = "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_java.zip",
         ),
         ToolchainInfo(
             packName = "toolchain_cpp",
@@ -164,7 +164,7 @@ object ToolchainRegistry {
             // once, so it asks for about twice this figure plus the buffer.
             estimatedSize = 280_000_000,
             downloadSize = 81_000_000,
-            downloadUrl = "https://github.com/rmyndharis/VSCodroid/releases/latest/download/toolchain_cpp.zip",
+            downloadUrl = "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_cpp.zip",
         ),
         ToolchainInfo(
             packName = "toolchain_codex",
@@ -184,7 +184,7 @@ object ToolchainRegistry {
             // larger build can still outgrow them.
             estimatedSize = 395_000_000,
             downloadSize = 153_000_000,
-            downloadUrl = "https://github.com/rmyndharis/VSCodroid/releases/latest/download/toolchain_codex.zip",
+            downloadUrl = "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_codex.zip",
             offeredInPicker = false,
         ),
         ToolchainInfo(
@@ -199,7 +199,7 @@ object ToolchainRegistry {
             // refuses a tree or a ZIP above them at release time.
             estimatedSize = 44_000_000,
             downloadSize = 9_000_000,
-            downloadUrl = "https://github.com/rmyndharis/VSCodroid/releases/latest/download/toolchain_copilot.zip",
+            downloadUrl = "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_copilot.zip",
             offeredInPicker = false,
         ),
         ToolchainInfo(
@@ -213,7 +213,7 @@ object ToolchainRegistry {
             // Node.js at runtime, so it is not offered in the first-run picker.
             estimatedSize = 5_000_000,
             downloadSize = 1_500_000,
-            downloadUrl = "https://github.com/rmyndharis/VSCodroid/releases/latest/download/toolchain_bansos.zip",
+            downloadUrl = "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_bansos.zip",
             offeredInPicker = false,
         ),
         ToolchainInfo(
@@ -227,7 +227,7 @@ object ToolchainRegistry {
             // go build and go run fork the compiler/linker, which SELinux blocks.
             estimatedSize = 150_000_000,
             downloadSize = 45_000_000,
-            downloadUrl = "https://github.com/rmyndharis/VSCodroid/releases/latest/download/toolchain_go.zip",
+            downloadUrl = "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_go.zip",
             offeredInPicker = false,
         ),
         ToolchainInfo(
@@ -239,7 +239,7 @@ object ToolchainRegistry {
             // estimatedSize/downloadSize to what package-toolchains.sh prints.
             estimatedSize = 70_000_000,
             downloadSize = 20_000_000,
-            downloadUrl = "https://github.com/rmyndharis/VSCodroid/releases/latest/download/toolchain_kotlin.zip",
+            downloadUrl = "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_kotlin.zip",
             offeredInPicker = false,
         ),
         ToolchainInfo(
@@ -251,7 +251,7 @@ object ToolchainRegistry {
             // estimatedSize/downloadSize to what package-toolchains.sh prints.
             estimatedSize = 5_000_000,
             downloadSize = 1_500_000,
-            downloadUrl = "https://github.com/rmyndharis/VSCodroid/releases/latest/download/toolchain_lua.zip",
+            downloadUrl = "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_lua.zip",
         ),
         ToolchainInfo(
             packName = "toolchain_opencode",
@@ -264,7 +264,7 @@ object ToolchainRegistry {
             // first-run picker.
             estimatedSize = 30_000_000,
             downloadSize = 10_000_000,
-            downloadUrl = "https://github.com/rmyndharis/VSCodroid/releases/latest/download/toolchain_opencode.zip",
+            downloadUrl = "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_opencode.zip",
             offeredInPicker = false,
         ),
         ToolchainInfo(
@@ -276,7 +276,7 @@ object ToolchainRegistry {
             // estimatedSize/downloadSize to what package-toolchains.sh prints.
             estimatedSize = 30_000_000,
             downloadSize = 10_000_000,
-            downloadUrl = "https://github.com/rmyndharis/VSCodroid/releases/latest/download/toolchain_perl.zip",
+            downloadUrl = "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_perl.zip",
         ),
         ToolchainInfo(
             packName = "toolchain_powershell",
@@ -288,7 +288,7 @@ object ToolchainRegistry {
             // PowerShell is offered on the manage screen only, not in the picker.
             estimatedSize = 80_000_000,
             downloadSize = 25_000_000,
-            downloadUrl = "https://github.com/rmyndharis/VSCodroid/releases/latest/download/toolchain_powershell.zip",
+            downloadUrl = "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_powershell.zip",
             offeredInPicker = false,
         ),
         ToolchainInfo(
@@ -302,7 +302,7 @@ object ToolchainRegistry {
             // rustc and cargo fork the compiler/linker, which SELinux blocks.
             estimatedSize = 200_000_000,
             downloadSize = 60_000_000,
-            downloadUrl = "https://github.com/rmyndharis/VSCodroid/releases/latest/download/toolchain_rust.zip",
+            downloadUrl = "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_rust.zip",
             offeredInPicker = false,
         ),
     )
