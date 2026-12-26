@@ -104,5 +104,5 @@ echo
 echo "========================================="
 echo "  Build complete"
 echo "  Deploy: ./scripts/deploy.sh"
-echo "  Optional toolchains: ./scripts/download-{ruby,java,cpp,codex,copilot}.sh"
+echo "  Optional toolchains: ./scripts/download-{bansos,codex,copilot,cpp,go,java,kotlin,lua,opencode,perl,powershell,ruby,rust}.sh"
 echo "========================================="

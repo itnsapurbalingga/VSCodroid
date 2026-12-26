@@ -202,6 +202,109 @@ object ToolchainRegistry {
             downloadUrl = "https://github.com/rmyndharis/VSCodroid/releases/latest/download/toolchain_copilot.zip",
             offeredInPicker = false,
         ),
+        ToolchainInfo(
+            packName = "toolchain_bansos",
+            displayName = "bansos-router",
+            shortLabel = "bansos-router",
+            descriptionRes = R.string.toolchain_bansos_description,
+            // TODO before a release: run scripts/download-bansos.sh once and set
+            // estimatedSize/downloadSize to what package-toolchains.sh prints.
+            // bansos-router is an npm package, not a compiled binary: it needs
+            // Node.js at runtime, so it is not offered in the first-run picker.
+            estimatedSize = 5_000_000,
+            downloadSize = 1_500_000,
+            downloadUrl = "https://github.com/rmyndharis/VSCodroid/releases/latest/download/toolchain_bansos.zip",
+            offeredInPicker = false,
+        ),
+        ToolchainInfo(
+            packName = "toolchain_go",
+            displayName = "Go",
+            shortLabel = "Go",
+            descriptionRes = R.string.toolchain_go_description,
+            // TODO before a release: run scripts/download-go.sh once and set
+            // estimatedSize/downloadSize to what package-toolchains.sh prints.
+            // Go refuses to execute under the app's data directory on Android:
+            // go build and go run fork the compiler/linker, which SELinux blocks.
+            estimatedSize = 150_000_000,
+            downloadSize = 45_000_000,
+            downloadUrl = "https://github.com/rmyndharis/VSCodroid/releases/latest/download/toolchain_go.zip",
+            offeredInPicker = false,
+        ),
+        ToolchainInfo(
+            packName = "toolchain_kotlin",
+            displayName = "Kotlin",
+            shortLabel = "Kotlin",
+            descriptionRes = R.string.toolchain_kotlin_description,
+            // TODO before a release: run scripts/download-kotlin.sh once and set
+            // estimatedSize/downloadSize to what package-toolchains.sh prints.
+            estimatedSize = 70_000_000,
+            downloadSize = 20_000_000,
+            downloadUrl = "https://github.com/rmyndharis/VSCodroid/releases/latest/download/toolchain_kotlin.zip",
+            offeredInPicker = false,
+        ),
+        ToolchainInfo(
+            packName = "toolchain_lua",
+            displayName = "Lua",
+            shortLabel = "Lua",
+            descriptionRes = R.string.toolchain_lua_description,
+            // TODO before a release: run scripts/download-lua.sh once and set
+            // estimatedSize/downloadSize to what package-toolchains.sh prints.
+            estimatedSize = 5_000_000,
+            downloadSize = 1_500_000,
+            downloadUrl = "https://github.com/rmyndharis/VSCodroid/releases/latest/download/toolchain_lua.zip",
+        ),
+        ToolchainInfo(
+            packName = "toolchain_opencode",
+            displayName = "OpenCode",
+            shortLabel = "OpenCode",
+            descriptionRes = R.string.toolchain_opencode_description,
+            // TODO before a release: run scripts/download-opencode.sh once and set
+            // estimatedSize/downloadSize to what package-toolchains.sh prints.
+            // OpenCode needs Node.js at runtime, so it is not offered in the
+            // first-run picker.
+            estimatedSize = 30_000_000,
+            downloadSize = 10_000_000,
+            downloadUrl = "https://github.com/rmyndharis/VSCodroid/releases/latest/download/toolchain_opencode.zip",
+            offeredInPicker = false,
+        ),
+        ToolchainInfo(
+            packName = "toolchain_perl",
+            displayName = "Perl",
+            shortLabel = "Perl",
+            descriptionRes = R.string.toolchain_perl_description,
+            // TODO before a release: run scripts/download-perl.sh once and set
+            // estimatedSize/downloadSize to what package-toolchains.sh prints.
+            estimatedSize = 30_000_000,
+            downloadSize = 10_000_000,
+            downloadUrl = "https://github.com/rmyndharis/VSCodroid/releases/latest/download/toolchain_perl.zip",
+        ),
+        ToolchainInfo(
+            packName = "toolchain_powershell",
+            displayName = "PowerShell",
+            shortLabel = "PowerShell",
+            descriptionRes = R.string.toolchain_powershell_description,
+            // TODO before a release: run scripts/download-powershell.sh once and set
+            // estimatedSize/downloadSize to what package-toolchains.sh prints.
+            // PowerShell is offered on the manage screen only, not in the picker.
+            estimatedSize = 80_000_000,
+            downloadSize = 25_000_000,
+            downloadUrl = "https://github.com/rmyndharis/VSCodroid/releases/latest/download/toolchain_powershell.zip",
+            offeredInPicker = false,
+        ),
+        ToolchainInfo(
+            packName = "toolchain_rust",
+            displayName = "Rust",
+            shortLabel = "Rust",
+            descriptionRes = R.string.toolchain_rust_description,
+            // TODO before a release: run scripts/download-rust.sh once and set
+            // estimatedSize/downloadSize to what package-toolchains.sh prints.
+            // Rust refuses to execute under the app's data directory on Android:
+            // rustc and cargo fork the compiler/linker, which SELinux blocks.
+            estimatedSize = 200_000_000,
+            downloadSize = 60_000_000,
+            downloadUrl = "https://github.com/rmyndharis/VSCodroid/releases/latest/download/toolchain_rust.zip",
+            offeredInPicker = false,
+        ),
     )
 
     /** Look up toolchain info by pack name (e.g. "toolchain_ruby") or short name (e.g. "ruby"). */

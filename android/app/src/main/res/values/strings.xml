@@ -495,6 +495,14 @@
     <string name="toolchain_cpp_description">C and C++ (clang, lld, clangd). Needs the terminal\'s exec interceptor: it does not work with LD_PRELOAD set to null.</string>
     <string name="toolchain_codex_description">Codex agent engine for the Codex extension, and the codex command</string>
     <string name="toolchain_copilot_description">GitHub Copilot Chat extension. Restart the server after installing or removing.</string>
+    <string name="toolchain_bansos_description">bansos-router Node.js CLI (needs Node.js at runtime; offered on the manage screen only)</string>
+    <string name="toolchain_go_description">Go compiler (go, gofmt). Runs but cannot compile on Android.</string>
+    <string name="toolchain_kotlin_description">Kotlin compiler (kotlinc). Runs but cannot compile on Android.</string>
+    <string name="toolchain_lua_description">Lua interpreter (lua, luac)</string>
+    <string name="toolchain_opencode_description">OpenCode AI coding agent CLI (needs Node.js at runtime; offered on the manage screen only)</string>
+    <string name="toolchain_perl_description">Perl interpreter (perl, cpan)</string>
+    <string name="toolchain_powershell_description">PowerShell (pwsh). Offered on the manage screen only.</string>
+    <string name="toolchain_rust_description">Rust compiler (rustc, cargo). Runs but cannot compile on Android.</string>
     <string name="toolchain_copilot_restart_banner">Restart the server to apply GitHub Copilot Chat changes.</string>
     <string name="toolchain_restart_server">Restart server</string>
     <string name="toolchain_server_restarting">Restarting server…</string>

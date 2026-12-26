@@ -9,11 +9,19 @@ set -euo pipefail
 #
 # Prerequisites:
 #   Run the download scripts first to populate the asset packs:
-#     ./scripts/download-ruby.sh
-#     ./scripts/download-java.sh
-#     ./scripts/download-cpp.sh
+#     ./scripts/download-bansos.sh
 #     ./scripts/download-codex.sh
 #     ./scripts/download-copilot.sh
+#     ./scripts/download-cpp.sh
+#     ./scripts/download-go.sh
+#     ./scripts/download-java.sh
+#     ./scripts/download-kotlin.sh
+#     ./scripts/download-lua.sh
+#     ./scripts/download-opencode.sh
+#     ./scripts/download-perl.sh
+#     ./scripts/download-powershell.sh
+#     ./scripts/download-ruby.sh
+#     ./scripts/download-rust.sh
 #
 # Usage:
 #   ./scripts/package-toolchains.sh              # Package all toolchains
@@ -21,11 +29,19 @@ set -euo pipefail
 #   ./scripts/package-toolchains.sh ruby java     # Package Ruby and Java
 #
 # Output:
-#   toolchain-zips/toolchain_ruby.zip  (~11 MB)
-#   toolchain-zips/toolchain_java.zip  (~69 MB)
-#   toolchain-zips/toolchain_cpp.zip   (~79 MB)
-#   toolchain-zips/toolchain_codex.zip (~146 MB)
+#   toolchain-zips/toolchain_bansos.zip   (~1-2 MB)
+#   toolchain-zips/toolchain_codex.zip   (~146 MB)
 #   toolchain-zips/toolchain_copilot.zip (~9 MB)
+#   toolchain-zips/toolchain_cpp.zip     (~79 MB)
+#   toolchain-zips/toolchain_go.zip      (~45 MB)
+#   toolchain-zips/toolchain_java.zip    (~69 MB)
+#   toolchain-zips/toolchain_kotlin.zip  (~20 MB)
+#   toolchain-zips/toolchain_lua.zip     (~1-2 MB)
+#   toolchain-zips/toolchain_opencode.zip (~10 MB)
+#   toolchain-zips/toolchain_perl.zip    (~10 MB)
+#   toolchain-zips/toolchain_powershell.zip (~25 MB)
+#   toolchain-zips/toolchain_ruby.zip    (~11 MB)
+#   toolchain-zips/toolchain_rust.zip    (~60 MB)
 #
 # The ZIPs are intended to be attached to GitHub Releases so that sideloaded
 # APK users (not from Play Store) can download toolchains manually. The app's
