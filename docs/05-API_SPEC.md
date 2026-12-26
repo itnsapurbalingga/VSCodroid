@@ -745,7 +745,7 @@ fun listSshKeys(authToken: String): String
 #### Toolchain Control
 
 `ToolchainRegistry.available` is the source for what these can name. It lists Ruby,
-Java 25, C/C++, Codex and GitHub Copilot Chat.
+Java 25, C/C++, Codex, GitHub Copilot Chat, bansos-router, Kotlin, Lua, OpenCode, Perl, PowerShell, and Rust.
 
 ```kotlin
 @JavascriptInterface
@@ -1227,9 +1227,10 @@ interface ToolchainManager {
 }
 
 interface Toolchain {
-  id: string; // "ruby", "java", "cpp", "codex", "copilot" -- those five. Rust has no module, no
-              // asset pack and no ToolchainRegistry entry; it was planned and
-              // deferred, and naming it here read as a shipped option
+  id: string; // "ruby", "java", "cpp", "codex", "copilot", "bansos", "kotlin",
+              // "lua", "opencode", "perl", "powershell", "rust" -- the entries of
+              // ToolchainRegistry.available. One withdrawn toolchain has no entry,
+              // and naming it here read as a shipped option
   name: string; // "Java 25"
   version: string; // "17"
   sizeMb: number; // 146

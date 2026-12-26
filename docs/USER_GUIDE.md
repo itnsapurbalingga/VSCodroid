@@ -1272,6 +1272,13 @@ Beyond the bundled tools (Node.js, Python, Git, Bash), VSCodroid offers addition
 | C/C++ (clang) | 81 MB | 280 MB | cc, c++, gcc, g++, clang, clang++, ld, ar, ranlib, nm, strip, objdump, objcopy, readelf, size, clangd (the language server), and the C and C++ headers |
 | Codex | 153 MB | 395 MB | codex, OpenAI's coding agent (see [Codex](#codex)); not a language, so the first-run picker does not offer it |
 | GitHub Copilot Chat | 9 MB | 44 MB | GitHub Copilot Chat extension; not a language, so the first-run picker does not offer it (restart the server from the Toolchains banner after installing or removing it) |
+| bansos-router | 0.1 MB | 0.4 MB | bansos-router Node.js CLI; not a language, so the first-run picker does not offer it (offered on the manage screen only) |
+| Kotlin | 95 MB | 103 MB | kotlinc, kotlin, kotlinr, kapt, kotlinc-jvm, kotlinc-js, kotlinc-wasm |
+| Lua | 0.3 MB | 0.7 MB | lua, luac |
+| OpenCode | 185 MB | 379 MB | opencode AI coding agent CLI; not a language, so the first-run picker does not offer it (offered on the manage screen only) |
+| Perl | 18 MB | 68 MB | perl, cpan, corelist, h2ph, h2xs, instmodsh, json_pp, perldoc, prove, streamzip, xsubpp, zipdetails |
+| PowerShell | 98 MB | 272 MB | pwsh; not a language, so the first-run picker does not offer it (offered on the manage screen only) |
+| Rust | 298 MB | 889 MB | rustc, cargo |
 
 Codex is the largest. Installing a toolchain holds the unpacked copy and the
 installed copy at once, so the install asks for roughly twice the installed size free while
@@ -1986,7 +1993,7 @@ A download saved over a file that already exists is copied in two steps, and And
 
 ### Storage
 
-Core installation extracts approximately 353 MB to internal storage. With Ruby and Java installed, expect around 590 MB, and about 870 MB with C/C++ as well. The Codex toolchain adds about 395 MB. GitHub Copilot Chat adds about 44 MB. The core figure, which the totals include, is the size of its files; on disk they take more, because the filesystem allocates every file and directory in whole blocks. Setup counts that allocation for each file it is about to write and adds a small working margin, which is why it needs about 487 MB free before it starts. If it refuses, it asks for the shortfall it measured rather than the whole figure, so a device part of the way through is asked only for what is missing. Beyond it, keep a few hundred MB free for node_modules, build artifacts and caches.
+Core installation extracts approximately 353 MB to internal storage. With Ruby and Java installed, expect around 590 MB, and about 870 MB with C/C++ as well. The Codex toolchain adds about 395 MB. GitHub Copilot Chat adds about 44 MB. The remaining on-demand toolchains (bansos-router, Kotlin, Lua, OpenCode, Perl, PowerShell, and Rust) add their own download and installed sizes as listed above. The core figure, which the totals include, is the size of its files; on disk they take more, because the filesystem allocates every file and directory in whole blocks. Setup counts that allocation for each file it is about to write and adds a small working margin, which is why it needs about 487 MB free before it starts. If it refuses, it asks for the shortfall it measured rather than the whole figure, so a device part of the way through is asked only for what is missing. Beyond it, keep a few hundred MB free for node_modules, build artifacts and caches.
 
 ---
 

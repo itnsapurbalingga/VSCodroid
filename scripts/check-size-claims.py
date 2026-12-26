@@ -63,6 +63,13 @@ LABELS = {
     "cpp": "C/C++",
     "codex": "Codex",
     "copilot": "GitHub Copilot Chat",
+    "bansos": "bansos-router",
+    "kotlin": "Kotlin",
+    "lua": "Lua",
+    "opencode": "OpenCode",
+    "perl": "Perl",
+    "powershell": "PowerShell",
+    "rust": "Rust",
 }
 
 # A total is quoted to the nearest 10 MB.
@@ -217,11 +224,22 @@ def check_documents(figures):
     readme.expect(r"^\|\s*Extracted, plus Ruby, Java and C/C\+\+\s*\|\s*~([\d,]+) MB", "total with C/C++", with_cpp, TOTAL_TOLERANCE_MB)
     readme.expect(r"^\|\s*\+ Codex, on top of any of these\s*\|\s*\+([\d,]+) MB", "Codex on top", estimated["codex"])
     readme.expect(r"^\|\s*\+ GitHub Copilot Chat, on top of any of these\s*\|\s*\+([\d,]+) MB", "GitHub Copilot Chat on top", estimated["copilot"])
-    readme.expect_all(
-        r"^\|\s*\+ Each toolchain \(on-demand\)\s*\|\s*([\d,]+)-([\d,]+) MB per toolchain",
+    hit = readme.find(
+        r"^\|\s*\+ Each toolchain \(on-demand\)\s*\|\s*([\d.,]+)-([\d.,]+) MB per toolchain",
         "toolchain download range",
-        (min(download.values()), max(download.values())),
     )
+    if hit is not None:
+        groups, line = hit
+        got = tuple(float(g.replace(",", "")) for g in groups)
+        want = (
+            min(pair[1] for pair in figures.values()) / 1_000_000,
+            max(pair[1] for pair in figures.values()) / 1_000_000,
+        )
+        if any(abs(g - w) > 0.6 for g, w in zip(got, want)):
+            readme.problems.append(
+                f"{readme.name}:{line}: toolchain download range reads "
+                f"{got[0]}-{got[1]} MB, the code gives {want[0]:.1f}-{want[1]:.1f} MB"
+            )
     guide.expect(r"expect around ([\d,]+) MB, and about [\d,]+ MB with C/C\+\+ as well", "total with Ruby and Java", with_java, TOTAL_TOLERANCE_MB)
     guide.expect(r"expect around [\d,]+ MB, and about ([\d,]+) MB with C/C\+\+ as well", "total with C/C++", with_cpp, TOTAL_TOLERANCE_MB)
     guide.expect(r"The Codex toolchain adds about ([\d,]+) MB", "Codex on top", estimated["codex"])
@@ -231,11 +249,22 @@ def check_documents(figures):
     srs.expect(r"with Ruby and Java installed, and about [\d,]+ MiB \(([\d,]+) MB\) with C/C\+\+ as well", "total with C/C++", with_cpp, TOTAL_TOLERANCE_MB)
 
     for pack, label in LABELS.items():
-        guide.expect_all(
-            r"^\|\s*" + re.escape(label) + r"(?!\w)[^|]*\|\s*(\d+) MB\s*\|\s*(\d+) MB\s*\|",
+        hit = guide.find(
+            r"^\|\s*" + re.escape(label) + r"(?!\w)[^|]*\|\s*(\d+(?:\.\d+)?) MB\s*\|\s*(\d+(?:\.\d+)?) MB\s*\|",
             f"{label} row of the toolchain table",
-            (download[pack], estimated[pack]),
         )
+        if hit is None:
+            continue
+        groups, line = hit
+        for got, want in zip(
+            groups,
+            (figures[pack][1] / 1_000_000, figures[pack][0] / 1_000_000),
+        ):
+            if abs(float(got) - want) > 0.6:
+                guide.problems.append(
+                    f"{guide.name}:{line}: {label} row reads {got} MB, "
+                    f"the code gives {want:.1f} MB"
+                )
 
     est, dl = figures["codex"]
     codex_install = whole_mb(max(dl + est, 2 * est) + space_buffer())

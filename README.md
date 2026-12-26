@@ -200,7 +200,7 @@ flowchart TD
 | Tier                         | What                                                        | How                                                      |
 | ---------------------------- | ----------------------------------------------------------- | -------------------------------------------------------- |
 | **Core (Base APK)**          | Node.js, npm, Python 3, Git, Bash, SSH, tmux, make, ripgrep | Available immediately                                    |
-| **Toolchains (Asset Packs)** | Ruby, Java 25, C/C++, Codex, GitHub Copilot Chat            | Select in Language Picker, or on the Toolchains screen for Codex and GitHub Copilot Chat: Play Asset Delivery, or direct download on sideloaded installs |
+| **Toolchains (Asset Packs)** | Ruby, Java 25, C/C++, Codex, GitHub Copilot Chat, bansos-router, Kotlin, Lua, OpenCode, Perl, PowerShell, Rust | Select in Language Picker, or on the Toolchains screen for Codex and GitHub Copilot Chat: Play Asset Delivery, or direct download on sideloaded installs |
 
 ## 🔨 Building from Source
 
@@ -237,13 +237,20 @@ For Kotlin-only edits or running the JVM unit suite (`cd android && ./gradlew te
 | Metric                                 | Size                 |
 | -------------------------------------- | -------------------- |
 | Play Store download (core)             | ~155 MB              |
-| + Each toolchain (on-demand)           | 9-153 MB per toolchain |
+| + Each toolchain (on-demand)           | 0.1-298 MB per toolchain |
 | Free space required to install         | ~487 MB              |
 | Extracted to internal storage (core)   | ~353 MB              |
 | Extracted, plus Ruby and Java          | ~590 MB              |
 | Extracted, plus Ruby, Java and C/C++   | ~870 MB              |
 | + Codex, on top of any of these        | +395 MB              |
 | + GitHub Copilot Chat, on top of any of these | +44 MB        |
+| + bansos-router                        | +0.4 MB              |
+| + Kotlin                               | +103 MB              |
+| + Lua                                  | +0.7 MB              |
+| + OpenCode                             | +379 MB              |
+| + Perl                                 | +68 MB               |
+| + PowerShell                           | +272 MB              |
+| + Rust                                 | +889 MB              |
 
 The core figure, which the totals include, is the size of its files; on disk they take more,
 because the filesystem allocates every file and directory in whole blocks.

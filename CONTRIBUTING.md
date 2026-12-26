@@ -265,6 +265,13 @@ VSCodroid/
 │   ├── toolchain_cpp/             # C/C++ (clang, lld) on-demand asset pack
 │   ├── toolchain_codex/           # Codex engine on-demand asset pack
 │   ├── toolchain_copilot/         # GitHub Copilot Chat on-demand asset pack
+│   ├── toolchain_bansos/          # bansos-router on-demand asset pack
+│   ├── toolchain_kotlin/          # Kotlin on-demand asset pack
+│   ├── toolchain_lua/             # Lua on-demand asset pack
+│   ├── toolchain_opencode/        # OpenCode on-demand asset pack
+│   ├── toolchain_perl/            # Perl on-demand asset pack
+│   ├── toolchain_powershell/      # PowerShell on-demand asset pack
+│   ├── toolchain_rust/            # Rust on-demand asset pack
 │   └── settings.gradle.kts
 ├── scripts/                       # Download and build scripts
 │   ├── fetch-vscode-oss.sh           # Fetch the built Code - OSS server tree
@@ -377,6 +384,13 @@ checkouts differed.
 | `download-cpp.sh` | Downloads clang, lld, the llvm tools, the NDK sysroot and Python's headers from Termux, and keeps out everything the base APK already ships. The layout is Termux's own and has to stay: clang finds its sysroot, resource directory and `ld.lld` from where it runs. Writes the manifest with a Python program from what is on disk and fails if a file would be left by an uninstall, rewrites `paths.h` through `patch-default-shell.py`, and checks every ELF, that nothing is also in the base module, and that the pack holds no link. Run it after the base downloads: the ELF gate offers `assets/usr/lib` as the place a dependency may live | `toolchain_cpp/src/main/assets/` |
 | `download-codex.sh` | Downloads the Codex engine and its code mode helper from Termux, built for Bionic and licensed Apache-2.0, with the package's licence files, and writes the manifest. Nothing the base APK already ships is repeated. Both programs sit in `usr/libexec/codex/lib/`: the engine looks for the helper beside its own executable, and nothing under `<root>/lib/` becomes a command | `toolchain_codex/src/main/assets/` |
 | `download-copilot.sh` | Stages `server/vscode-reh/extensions/copilot` from the fetched Code - OSS server tree into the optional `toolchain_copilot` asset pack (`usr/libexec/copilot`), writes `toolchain_copilot.json`, and verifies the package tree (`verify-server-tree.py --copilot-only`), ELF alignment, glibc forwarder coverage, base overlap, default shell paths, and zero symlinks | `toolchain_copilot/src/main/assets/` |
+| `download-bansos.sh` | Downloads the bansos-router Node.js CLI from its npm package into the optional `toolchain_bansos` asset pack; it needs Node.js at runtime, so it is listed on the manage screen, not the first-run picker | `toolchain_bansos/src/main/assets/` |
+| `download-kotlin.sh` | Downloads the Kotlin compiler and its dependencies from Termux into the optional `toolchain_kotlin` asset pack | `toolchain_kotlin/src/main/assets/` |
+| `download-lua.sh` | Downloads Lua 5.4 and its dependencies from Termux into the optional `toolchain_lua` asset pack | `toolchain_lua/src/main/assets/` |
+| `download-opencode.sh` | Downloads the OpenCode AI coding agent CLI and its dependencies from Termux into the optional `toolchain_opencode` asset pack | `toolchain_opencode/src/main/assets/` |
+| `download-perl.sh` | Downloads Perl 5.44 and its dependencies from Termux into the optional `toolchain_perl` asset pack | `toolchain_perl/src/main/assets/` |
+| `download-powershell.sh` | Downloads PowerShell 7.7 and its dependencies from Termux into the optional `toolchain_powershell` asset pack | `toolchain_powershell/src/main/assets/` |
+| `download-rust.sh` | Downloads rustc and cargo from Termux into the optional `toolchain_rust` asset pack, copying libraries by soname so a versioned soname is not missed | `toolchain_rust/src/main/assets/` |
 | `check-build-steps.py` | The script checks build steps, self-checks, tool versions and checker invocation; among the tool versions, the npm major the user guide names is held to `NPM_VERSION` in `download-npm.sh`. Three checks about shell scripts: the documented build sequence, `build-all.sh`, and the two build workflows all still name the same ones, the third pairs `build.yml` against `release.yml`, so a step dropped from the tag path alone is caught. Then every `scripts/test-*.js` and `scripts/test-*.py` runs in both `lint.yml` and `release.yml`, so a self-check cannot be added and then run by nothing; and every `scripts/check-*.py` is invoked by something, which is the answerable question for that family since several take arguments and run from a script or from Gradle. The self-check rule matches an invocation, not a mention, a script named only in a comment does not count. ⚠️ The shell rules match `bash scripts/*.sh` only, so a script a workflow runs with `python3`, or one called from inside another script, is still not covered, those are listed here by hand. The build-vs-release pairing is also one-directional: a script that runs only on the tag path can be dropped from it and nothing notices | exit status |
 | `check-guide-versions.py` | Refuses a user guide whose Bundled Tools list names a tool version the build did not ship. Takes `build-manifest.txt` and holds each versioned line to its Termux package at the precision the guide states it (`24.x` a major, `3.14.x` a major and minor, `4.4.1` the whole upstream version); a versioned line it has no package for, or a package the manifest does not record, fails too. npm is held to `download-npm.sh` by `check-build-steps.py` instead. Run from `release.yml` right after the manifest is written; `test-maintenance-scripts.py` also checks that the committed guide still has every line it reads | exit status |
 | `write-build-manifest.py` | Records what a build resolved: the app's own version, versionCode and commit, the editor version and commit, the server tarball digest, the musl loader's version and checksum, and the version and checksum of every Termux package. The release workflow attaches it to the release, so a published artifact can be traced to the build that produced it without asking the Actions API for a run that will outlive neither. A record, not a lock: superseded packages are dropped upstream, so a pin would break the build on every routine update. `--compare` reports the differences against an earlier manifest and always exits 0 | `build-manifest.txt` |
@@ -742,7 +756,7 @@ cd android && ./gradlew bundleRelease
 ```
 
 This produces an AAB at `android/app/build/outputs/bundle/release/app-release.aab` carrying the
-Ruby, Java, C/C++, Codex and GitHub Copilot Chat toolchains as asset packs. Each declares `deliveryType = "on-demand"`, so none
+Ruby, Java, C/C++, Codex, GitHub Copilot Chat, bansos-router, Kotlin, Lua, OpenCode, Perl, PowerShell, and Rust toolchains as asset packs. Each declares `deliveryType = "on-demand"`, so none
 is downloaded with the app and none counts against the base module's size cap.
 
 ### Cutting a release

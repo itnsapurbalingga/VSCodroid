@@ -594,7 +594,7 @@ VSCodroid is built using the Android SDK and NDK provided by Google.
 
 ## Google Play Asset Delivery
 
-On Play Store installs, on-demand toolchain packs (Ruby, Java, C/C++, Codex, GitHub Copilot Chat) are delivered via Google Play Asset Delivery, a feature of Google Play. On installs that did not come from the Play Store, the same packs are downloaded as ZIPs from this project's GitHub Releases (https://github.com/itnsapurbalingga/VSCodroid/releases), which the terms below do not govern.
+On Play Store installs, on-demand toolchain packs (Ruby, Java, C/C++, Codex, GitHub Copilot Chat, bansos-router, Kotlin, Lua, OpenCode, Perl, PowerShell, and Rust) are delivered via Google Play Asset Delivery, a feature of Google Play. On installs that did not come from the Play Store, the same packs are downloaded as ZIPs from this project's GitHub Releases (https://github.com/itnsapurbalingga/VSCodroid/releases), which the terms below do not govern.
 
 - **Terms**: https://play.google.com/about/developer-distribution-agreement.html
 
@@ -614,6 +614,9 @@ VSCodroid bundles binaries licensed under the GNU General Public License (GPL). 
 - **xz / liblzma** (LGPL-2.1 / GPL-2.0 / GPL-3.0): Source available at https://github.com/termux/termux-packages (package: `liblzma`), linked by Python's `lzma` module
 - **Zstandard** (GPL-2.0 as packaged by Termux; dual-licensed BSD-3-Clause upstream): Source available at https://github.com/termux/termux-packages (package: `zstd`), linked by libcurl and Python's `zstd` module
 - **GMP** (LGPL-3.0): Source available at https://github.com/termux/termux-packages (package: `libgmp`). Shipped inside the Ruby toolchain pack, not the base app, so it reaches only devices where Ruby was installed
+
+- **Perl** (Perl artistic license or GPL-2.0-or-later): Source available at https://github.com/termux/termux-packages (package: `perl`), built from https://www.perl.org. Shipped inside the Perl toolchain pack, not the base app, so it reaches only devices where Perl was installed
+
 - **OpenJDK 25** (GPL-2.0 with the Classpath Exception): Source available at https://github.com/termux/termux-packages (package: `openjdk-25`), built from https://github.com/openjdk/jdk25u. Shipped inside the Java toolchain pack, not the base app, so it reaches only devices where Java was installed. The Classpath Exception grants an additional permission and removes none of the obligations above.
 - **Mozilla CA certificate list** (MPL-2.0, text at https://mozilla.org/MPL/2.0/): the JDK's trust store, `lib/security/cacerts`, in Java keystore format. Source available at https://curl.se/docs/caextract.html, which is the list itself; it reaches the pack from https://github.com/termux/termux-packages (package: `ca-certificates-java`, built from `ca-certificates`). It is a data file with no code in it. Shipped inside the Java toolchain pack, not the base app, so it reaches only devices where Java was installed.
 - **Linux kernel interface headers** (GPL-2.0 WITH Linux-syscall-note): the sanitized copies of the kernel's UAPI headers that the C/C++ toolchain pack installs as `ndk-sysroot`'s `usr/include/linux`, `asm-generic`, `drm`, `sound` and the other kernel header directories. They are plain header files and nothing is compiled from them into the pack, so the source is the files themselves. Android generates them from the kernel with the tool at https://android.googlesource.com/platform/bionic/+/refs/heads/main/libc/kernel/, and Termux repackages them (https://github.com/termux/termux-packages, package: `ndk-sysroot`). The Linux-syscall-note exception states that programs which use the kernel through its system call interface are not derived works of it, which is the only use these headers are installed for. Shipped inside the C/C++ toolchain pack, not the base app.
@@ -689,8 +692,19 @@ nothing and report success.
 | libxml2 | MIT | C/C++ | https://github.com/termux/termux-packages (package: `libxml2`), built from https://gitlab.gnome.org/GNOME/libxml2 |
 | ndk-sysroot | NCSA as declared by Termux; see below | C/C++ | https://github.com/termux/termux-packages (package: `ndk-sysroot`) |
 
-GMP is the only copyleft library here. Its written source offer sits with the
-others under **GPL Source Code Availability** above, and the LGPL-3.0 text it
+The remaining rows are components from the packs the picker does not offer directly.
+
+| Component | Licence | Shipped with | Source |
+|---|---|---|---|
+| Lua | MIT | Lua | https://www.lua.org |
+| Perl | Perl artistic license or GPL-2.0-or-later | Perl | https://www.perl.org |
+| libandroid-utimes | BSD-2-Clause | Perl | https://android.googlesource.com/platform/frameworks/base |
+| libpsl-native | MIT | PowerShell | https://github.com/rockdaboot/libpsl |
+| Rust | MIT/Apache-2.0 | Rust | https://www.rust-lang.org |
+
+GMP is the only copyleft C library here; Perl is dual-licensed and its GPL
+option is offered below. GMP's written source offer sits with the others under
+**GPL Source Code Availability** above, and the LGPL-3.0 text it
 requires is bundled in the base app under **GPL and LGPL License Texts**.
 
 LLVM is `libLLVM.so` and `libclang-cpp.so`. The clang driver, clangd, lld, the `llvm-*`
@@ -718,9 +732,9 @@ The pack also installs Python's C headers under `usr/include/python3.14` so pip
 can build an extension. They are PSF-2.0 and the licence text is the one the
 base app already carries at `usr/share/doc/python/LICENSE`.
 
-Every one of these nine ships its own upstream notice inside the pack, under
-`usr/share/doc/<termux package>`, on the same terms as the base module's tree.
-`scripts/download-ruby.sh`, `scripts/download-java.sh` and
+Every one of these fourteen ships its own upstream notice inside the pack,
+under `usr/share/doc/<termux package>`, on the same terms as the base module's
+tree. `scripts/download-ruby.sh`, `scripts/download-java.sh` and
 `scripts/download-cpp.sh` refuse a pack holding a symbolic link anywhere in it:
 neither delivery path can carry one, and a dangling link where a licence should
 be is worse than an absent file.
