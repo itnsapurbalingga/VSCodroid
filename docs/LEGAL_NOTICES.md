@@ -792,4 +792,4 @@ For questions about licenses, trademarks, or legal notices:
 
 ---
 
-_This document was last updated on December 20, 2026._
+_This document was last updated on December 26, 2026._
