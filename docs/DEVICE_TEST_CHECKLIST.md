@@ -296,7 +296,7 @@ first launch of a build that has this line, so the row to run instead is TC-8.
 
 ## 12. SAF & External Files
 
-> The picker blocker ([#79](https://github.com/rmyndharis/VSCodroid/issues/79)) is
+> The picker blocker ([#79](https://github.com/itnsapurbalingga/VSCodroid/issues/79)) is
 > fixed: the bridge extension declared `main`, so it loaded in the Node extension
 > host where its `BroadcastChannel` reached nothing; it declares `browser` now and
 > loads where its transport is. **These rows are executable and are the pre-release

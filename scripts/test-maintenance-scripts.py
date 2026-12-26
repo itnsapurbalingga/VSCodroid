@@ -332,12 +332,12 @@ def wheelhouse(source, root):
                     '<h1>VSCodroid wheelhouse</h1>\n'
                     '<p>Prebuilt Android wheels mirrored for the Python VSCodroid bundles.\n'
                     'Not compiled here, except entries with built-from; the manifest records where each one came from.</p>\n'
-                    f'    <a href="https://github.com/rmyndharis/VSCodroid/releases/download/fixture-wheels-3.14-1/{filename}#sha256={digest}">{filename}</a><br>'
+                    f'    <a href="https://github.com/itnsapurbalingga/VSCodroid/releases/download/fixture-wheels-3.14-1/{filename}#sha256={digest}">{filename}</a><br>'
                     '\n</body></html>\n'
                 )
                 observation["page_exact"] = page_text == expected_page
                 observation["page_has_exact_release_link"] = (
-                    f'https://github.com/rmyndharis/VSCodroid/releases/download/fixture-wheels-3.14-1/{filename}#sha256={digest}'
+                    f'https://github.com/itnsapurbalingga/VSCodroid/releases/download/fixture-wheels-3.14-1/{filename}#sha256={digest}'
                     in page_text)
         finally:
             os.chdir(before)
@@ -1612,7 +1612,7 @@ class MaintenanceScriptsTest(unittest.TestCase):
         write(repo / "docs/LEGAL_NOTICES.md", "| cryptography 51.0.1 | x |\n")
         write(
             repo / "docs/site/wheels/3.14-openssl4/wheels.html",
-            f'<a href="https://github.com/rmyndharis/VSCodroid/releases/download/wheels-3.14-3/{wheel}#sha256={digest}">{wheel}</a>\n',
+            f'<a href="https://github.com/itnsapurbalingga/VSCodroid/releases/download/wheels-3.14-3/{wheel}#sha256={digest}">{wheel}</a>\n',
         )
         write(gate.LIB_DIR / "libpython3.14.so", "")
         write(gate.LIB_DIR / "libcrypto.so.3", "")

@@ -32,11 +32,11 @@ Aplikasi tersedia di Google Play (package ID com.vscodroid), tetapi bisa juga di
 
 ```bash
 # 1. Clone repositori (fork dulu di GitHub jika ingin berkontribusi)
-git clone https://github.com/rmyndharis/VSCodroid.git
+git clone https://github.com/itnsapurbalingga/VSCodroid.git
 cd VSCodroid
 
 # Tambahkan upstream remote (opsional, untuk kontributor)
-git remote add upstream https://github.com/rmyndharis/VSCodroid.git
+git remote add upstream https://github.com/itnsapurbalingga/VSCodroid.git
 
 # 2. Periksa prasyarat (node, git, python3, ANDROID_NDK_HOME, CMake)
 ./scripts/setup.sh
@@ -223,7 +223,7 @@ Folder scripts/ berisi sekitar 156 berkas yang terbagi menjadi beberapa kategori
 Jika Anda hanya ingin mencoba build terlebih dahulu:
 
 ```bash
-git clone https://github.com/rmyndharis/VSCodroid.git
+git clone https://github.com/itnsapurbalingga/VSCodroid.git
 cd VSCodroid
 ./scripts/setup.sh          # cek prasyarat
 ./scripts/build-all.sh      # unduh semua aset, build native, dan bangun APK debug

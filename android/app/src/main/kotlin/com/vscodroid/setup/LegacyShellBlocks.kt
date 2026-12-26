@@ -246,7 +246,7 @@ __vscodroid_pip_explain() {
     if [ -n "${'$'}__tk" ]; then
         echo "vscodroid: tkinter and turtle are not included, and pip cannot add them;" >&2
         echo "vscodroid: 'tk' on PyPI is an unrelated package." >&2
-        echo "vscodroid: https://rmyndharis.github.io/VSCodroid/guide.html#python-packages-written-in-c" >&2
+        echo "vscodroid: https://itnsapurbalingga.github.io/VSCodroid/guide.html#python-packages-written-in-c" >&2
     fi
     [ "${'$'}__status" -eq 0 ] && return 0
     [ -n "${'$'}{__VSCODROID_PIP_NOTED-}" ] && return 0
@@ -255,7 +255,7 @@ __vscodroid_pip_explain() {
     echo "vscodroid: a package failed to build. If it has a part written in C, it cannot" >&2
     echo "vscodroid: be built here: this device has no C compiler and cannot run one." >&2
     echo "vscodroid: Pure Python packages install." >&2
-    echo "vscodroid: https://rmyndharis.github.io/VSCodroid/guide.html#python-packages-written-in-c" >&2
+    echo "vscodroid: https://itnsapurbalingga.github.io/VSCodroid/guide.html#python-packages-written-in-c" >&2
 }
 """)
 
@@ -367,7 +367,7 @@ __vscodroid_pip_explain() {
     if [ -n "${'$'}__tk" ]; then
         echo "vscodroid: tkinter and turtle are not included, and pip cannot add them;" >&2
         echo "vscodroid: 'tk' on PyPI is an unrelated package." >&2
-        echo "vscodroid: https://rmyndharis.github.io/VSCodroid/guide.html#python-packages-written-in-c" >&2
+        echo "vscodroid: https://itnsapurbalingga.github.io/VSCodroid/guide.html#python-packages-written-in-c" >&2
     fi
     [ "${'$'}__status" -eq 0 ] && return 0
     [ -n "${'$'}{__VSCODROID_PIP_NOTED-}" ] && return 0
@@ -376,7 +376,7 @@ __vscodroid_pip_explain() {
     echo "vscodroid: a package failed to build. Native builds may need the optional C/C++ toolchain" >&2
     echo "vscodroid: and Android-compatible dependencies, or a compatible prebuilt wheel." >&2
     echo "vscodroid: Check pip's error output for the cause." >&2
-    echo "vscodroid: https://rmyndharis.github.io/VSCodroid/guide.html#python-packages-written-in-c" >&2
+    echo "vscodroid: https://itnsapurbalingga.github.io/VSCodroid/guide.html#python-packages-written-in-c" >&2
 }
 """)
 

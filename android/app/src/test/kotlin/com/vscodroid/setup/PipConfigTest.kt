@@ -126,9 +126,9 @@ class PipConfigTest {
      */
     @Test
     fun `the page named is the one for the bundled interpreter and OpenSSL major`() {
-        assertEquals("https://rmyndharis.github.io/VSCodroid/wheels/3.14/wheels.html", wheelhouseUrl("3.14"))
-        assertEquals("https://rmyndharis.github.io/VSCodroid/wheels/3.14/wheels.html", wheelhouseUrl("3.14", 3))
-        assertEquals("https://rmyndharis.github.io/VSCodroid/wheels/3.14-openssl4/wheels.html", url)
+        assertEquals("https://itnsapurbalingga.github.io/VSCodroid/wheels/3.14/wheels.html", wheelhouseUrl("3.14"))
+        assertEquals("https://itnsapurbalingga.github.io/VSCodroid/wheels/3.14/wheels.html", wheelhouseUrl("3.14", 3))
+        assertEquals("https://itnsapurbalingga.github.io/VSCodroid/wheels/3.14-openssl4/wheels.html", url)
     }
 
     @Test

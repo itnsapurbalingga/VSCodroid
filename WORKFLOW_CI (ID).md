@@ -241,7 +241,7 @@ Untuk menjalankan rilis otomatis, berikut ini harus dikonfigurasi di repositori 
    - Upload artifact "release-artifacts" ✅
   
 7. Job github-release berjalan:
-   - Buat GitHub Release publik di https://github.com/rmyndharis/VSCodroid/releases/tag/v1.6.0
+   - Buat GitHub Release publik di https://github.com/itnsapurbalingga/VSCodroid/releases/tag/v1.6.0
    - Upload APK, AAB, symbols, toolchain ZIPs, checksums, manifest ✅
   
 8. Job play-release berjalan:
@@ -258,7 +258,7 @@ Jika ingin mereproduksi proses rilis secara lokal tanpa mencetak tag:
 
 ```bash
 # Clone repositori
-git clone https://github.com/rmyndharis/VSCodroid.git
+git clone https://github.com/itnsapurbalingga/VSCodroid.git
 cd VSCodroid
 
 # Periksa prasyarat

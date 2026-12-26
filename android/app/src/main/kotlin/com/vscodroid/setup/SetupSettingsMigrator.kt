@@ -1397,7 +1397,7 @@ internal fun wheelhouseUrl(pythonMinor: String, opensslMajor: Int? = null): Stri
     } else {
         pythonMinor
     }
-    return "https://rmyndharis.github.io/VSCodroid/wheels/$slot/wheels.html"
+    return "https://itnsapurbalingga.github.io/VSCodroid/wheels/$slot/wheels.html"
 }
 
 

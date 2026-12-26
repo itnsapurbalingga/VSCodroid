@@ -237,7 +237,7 @@ class ToolchainRegistryTest {
             assertEquals("toolchain_cpp", cpp!!.packName)
             assertEquals("C/C++", cpp.displayName)
             assertEquals(
-                "https://github.com/rmyndharis/VSCodroid/releases/latest/download/toolchain_cpp.zip",
+                "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_cpp.zip",
                 cpp.downloadUrl,
             )
         }
@@ -249,7 +249,7 @@ class ToolchainRegistryTest {
             assertEquals("toolchain_codex", codex!!.packName)
             assertEquals("Codex", codex.displayName)
             assertEquals(
-                "https://github.com/rmyndharis/VSCodroid/releases/latest/download/toolchain_codex.zip",
+                "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_codex.zip",
                 codex.downloadUrl,
             )
         }
@@ -262,7 +262,7 @@ class ToolchainRegistryTest {
             assertEquals("GitHub Copilot Chat 0.78", copilot.displayName)
             assertEquals("Copilot 0.78", copilot.shortLabel)
             assertEquals(
-                "https://github.com/rmyndharis/VSCodroid/releases/latest/download/toolchain_copilot.zip",
+                "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_copilot.zip",
                 copilot.downloadUrl,
             )
             assertEquals(false, copilot.offeredInPicker)

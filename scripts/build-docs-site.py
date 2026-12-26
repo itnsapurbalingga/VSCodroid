@@ -69,7 +69,7 @@ PAGES = [
 NAV = [
     ("guide", "guide.html", "User guide"),
     ("privacy", "privacy-policy.html", "Privacy"),
-    (None, "https://github.com/rmyndharis/VSCodroid", "GitHub"),
+    (None, "https://github.com/itnsapurbalingga/VSCodroid", "GitHub"),
 ]
 
 # Filled in by assets/site.js from what the deploy read; hidden until then.
@@ -217,10 +217,10 @@ def shell(page: dict, body: str, entries: "list[tuple[str, str]]") -> str:
       <nav class="footer-links" aria-label="Footer">
         <a href="guide.html">User guide</a>
         <a href="privacy-policy.html">Privacy policy</a>
-        <a href="https://github.com/rmyndharis/VSCodroid">Source{STARS}</a>
+        <a href="https://github.com/itnsapurbalingga/VSCodroid">Source{STARS}</a>
         <a href="changelog.html">Release notes</a>
-        <a href="https://github.com/rmyndharis/VSCodroid/releases">Releases</a>
-        <a href="https://github.com/rmyndharis/VSCodroid/issues">Report an issue</a>
+        <a href="https://github.com/itnsapurbalingga/VSCodroid/releases">Releases</a>
+        <a href="https://github.com/itnsapurbalingga/VSCodroid/issues">Report an issue</a>
       </nav>
     </div>
     <p class="disclaimer">

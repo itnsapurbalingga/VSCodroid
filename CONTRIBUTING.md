@@ -72,7 +72,7 @@ git clone https://github.com/<your-username>/VSCodroid.git
 cd VSCodroid
 
 # Add upstream remote
-git remote add upstream https://github.com/rmyndharis/VSCodroid.git
+git remote add upstream https://github.com/itnsapurbalingga/VSCodroid.git
 ```
 
 ### Preparing Assets
@@ -1108,9 +1108,9 @@ stubbing a function that returns a `Thread`.
 
 ### Before You Start
 
-1. Check [existing issues](https://github.com/rmyndharis/VSCodroid/issues) and [PRs](https://github.com/rmyndharis/VSCodroid/pulls) to avoid duplicating work.
+1. Check [existing issues](https://github.com/itnsapurbalingga/VSCodroid/issues) and [PRs](https://github.com/itnsapurbalingga/VSCodroid/pulls) to avoid duplicating work.
 2. For large changes, open an issue first to discuss the approach.
-3. Issues labeled [`good first issue`](https://github.com/rmyndharis/VSCodroid/labels/good%20first%20issue) or [`help wanted`](https://github.com/rmyndharis/VSCodroid/labels/help%20wanted) are good starting points.
+3. Issues labeled [`good first issue`](https://github.com/itnsapurbalingga/VSCodroid/labels/good%20first%20issue) or [`help wanted`](https://github.com/itnsapurbalingga/VSCodroid/labels/help%20wanted) are good starting points.
 
 ### Making Changes
 
@@ -1170,7 +1170,7 @@ An issue is cheap. Re-deriving a defect someone already found is not.
 
 ## Reporting Bugs
 
-Before reporting, check [existing issues](https://github.com/rmyndharis/VSCodroid/issues).
+Before reporting, check [existing issues](https://github.com/itnsapurbalingga/VSCodroid/issues).
 
 Include in your bug report:
 - **Device model** and **Android version**
@@ -1182,14 +1182,14 @@ Include in your bug report:
 
 ## Suggesting Features
 
-Use the [Feature Request template](https://github.com/rmyndharis/VSCodroid/issues/new?template=feature_request.yml). Describe:
+Use the [Feature Request template](https://github.com/itnsapurbalingga/VSCodroid/issues/new?template=feature_request.yml). Describe:
 - The problem your feature would solve
 - Your proposed solution
 - Alternatives you have considered
 
 ## Questions?
 
-- [Issues](https://github.com/rmyndharis/VSCodroid/issues) -- for questions, bugs and feature requests
+- [Issues](https://github.com/itnsapurbalingga/VSCodroid/issues) -- for questions, bugs and feature requests
 
 ---
 

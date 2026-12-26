@@ -900,23 +900,23 @@ class ToolchainLifecycleHardeningTest {
     @Test
     fun `nextRedirectUrl resolves relative paths starting with http and enforces GitHub host allowlist`() {
         assertEquals(
-            "https://github.com/rmyndharis/VSCodroid/releases/download/v1/http-archive.zip",
+            "https://github.com/itnsapurbalingga/VSCodroid/releases/download/v1/http-archive.zip",
             nextRedirectUrl(
-                "https://github.com/rmyndharis/VSCodroid/releases/download/v1/toolchain_java.zip",
+                "https://github.com/itnsapurbalingga/VSCodroid/releases/download/v1/toolchain_java.zip",
                 "http-archive.zip",
             ),
         )
         assertEquals(
             "https://release-assets.githubusercontent.com/signed/asset.zip",
             nextRedirectUrl(
-                "https://github.com/rmyndharis/VSCodroid/releases/download/v1/toolchain_java.zip",
+                "https://github.com/itnsapurbalingga/VSCodroid/releases/download/v1/toolchain_java.zip",
                 "https://release-assets.githubusercontent.com/signed/asset.zip",
             ),
         )
         assertEquals(
             "https://objects.githubusercontent.com:443/signed/asset.zip",
             nextRedirectUrl(
-                "https://github.com/rmyndharis/VSCodroid/releases/download/v1/toolchain_java.zip",
+                "https://github.com/itnsapurbalingga/VSCodroid/releases/download/v1/toolchain_java.zip",
                 "https://objects.githubusercontent.com:443/signed/asset.zip",
             ),
         )
@@ -934,7 +934,7 @@ class ToolchainLifecycleHardeningTest {
                 IOException::class.java,
                 {
                     nextRedirectUrl(
-                        "https://github.com/rmyndharis/VSCodroid/releases/download/v1/toolchain_java.zip",
+                        "https://github.com/itnsapurbalingga/VSCodroid/releases/download/v1/toolchain_java.zip",
                         bad,
                     )
                 },

@@ -16,8 +16,8 @@ We take security seriously. If you discover a security vulnerability in VSCodroi
 
 Please report it by email:
 
-- 📧 **Email**: yudhi@rmyndharis.com
-- 🔒 **GitHub Security Advisories**: Private vulnerability reporting is also enabled on https://github.com/rmyndharis/VSCodroid, and you can send an email alongside a report filed there so we see it right away.
+- 📧 **Email**: yudhi@itnsapurbalingga.com
+- 🔒 **GitHub Security Advisories**: Private vulnerability reporting is also enabled on https://github.com/itnsapurbalingga/VSCodroid, and you can send an email alongside a report filed there so we see it right away.
 
 ### What to Include
 
