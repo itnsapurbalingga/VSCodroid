@@ -804,4 +804,12 @@
     <string name="termux_output_heading">输出</string>
     <string name="termux_errors_heading">错误输出</string>
     <string name="termux_output_cut">Termux 缩短了此输出。</string>
+    <string name="toolchain_bansos_description">bansos-router Node.js CLI (needs Node.js at runtime; offered on the manage screen only)</string>
+    <string name="toolchain_kotlin_description">Kotlin compiler (kotlinc). Runs but cannot compile on Android.</string>
+    <string name="toolchain_lua_description">Lua interpreter (lua, luac)</string>
+    <string name="toolchain_opencode_description">OpenCode AI coding agent CLI (needs Node.js at runtime; offered on the manage screen only)</string>
+    <string name="toolchain_perl_description">Perl interpreter (perl, cpan)</string>
+    <string name="toolchain_powershell_description">PowerShell (pwsh). Offered on the manage screen only.</string>
+    <string name="toolchain_rust_description">Rust compiler (rustc, cargo). Runs but cannot compile on Android.</string>
+    <string name="toolchain_go_description">Go compiler (go, gofmt). Runs but cannot compile on Android.</string>
 </resources>

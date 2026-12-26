@@ -24,8 +24,8 @@ class ToolchainRegistryTest {
     inner class CatalogTest {
 
         @Test
-        fun `has exactly 5 toolchains`() {
-            assertEquals(5, ToolchainRegistry.available.size)
+        fun `has exactly 12 toolchains`() {
+            assertEquals(12, ToolchainRegistry.available.size)
         }
 
         @Test
@@ -269,6 +269,100 @@ class ToolchainRegistryTest {
         }
 
         @Test
+        fun `contains the Bansos toolchain`() {
+            val bansos = ToolchainRegistry.find("toolchain_bansos")
+            assertNotNull(bansos)
+            assertEquals("toolchain_bansos", bansos!!.packName)
+            assertEquals("bansos-router", bansos.displayName)
+            assertEquals("bansos", bansos.shortLabel)
+            assertEquals(
+                "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_bansos.zip",
+                bansos.downloadUrl,
+            )
+            assertEquals(false, bansos.offeredInPicker)
+        }
+
+        @Test
+        fun `contains the Kotlin toolchain`() {
+            val kotlin = ToolchainRegistry.find("toolchain_kotlin")
+            assertNotNull(kotlin)
+            assertEquals("toolchain_kotlin", kotlin!!.packName)
+            assertEquals("Kotlin", kotlin.displayName)
+            assertEquals("Kotlin", kotlin.shortLabel)
+            assertEquals(
+                "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_kotlin.zip",
+                kotlin.downloadUrl,
+            )
+        }
+
+        @Test
+        fun `contains the Lua toolchain`() {
+            val lua = ToolchainRegistry.find("toolchain_lua")
+            assertNotNull(lua)
+            assertEquals("toolchain_lua", lua!!.packName)
+            assertEquals("Lua", lua.displayName)
+            assertEquals("Lua", lua.shortLabel)
+            assertEquals(
+                "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_lua.zip",
+                lua.downloadUrl,
+            )
+        }
+
+        @Test
+        fun `contains the OpenCode toolchain`() {
+            val opencode = ToolchainRegistry.find("toolchain_opencode")
+            assertNotNull(opencode)
+            assertEquals("toolchain_opencode", opencode!!.packName)
+            assertEquals("OpenCode", opencode.displayName)
+            assertEquals("OpenCode", opencode.shortLabel)
+            assertEquals(
+                "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_opencode.zip",
+                opencode.downloadUrl,
+            )
+            assertEquals(false, opencode.offeredInPicker)
+        }
+
+        @Test
+        fun `contains the Perl toolchain`() {
+            val perl = ToolchainRegistry.find("toolchain_perl")
+            assertNotNull(perl)
+            assertEquals("toolchain_perl", perl!!.packName)
+            assertEquals("Perl", perl.displayName)
+            assertEquals("Perl", perl.shortLabel)
+            assertEquals(
+                "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_perl.zip",
+                perl.downloadUrl,
+            )
+        }
+
+        @Test
+        fun `contains the PowerShell toolchain`() {
+            val powershell = ToolchainRegistry.find("toolchain_powershell")
+            assertNotNull(powershell)
+            assertEquals("toolchain_powershell", powershell!!.packName)
+            assertEquals("PowerShell", powershell.displayName)
+            assertEquals("PowerShell", powershell.shortLabel)
+            assertEquals(
+                "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_powershell.zip",
+                powershell.downloadUrl,
+            )
+            assertEquals(false, powershell.offeredInPicker)
+        }
+
+        @Test
+        fun `contains the Rust toolchain`() {
+            val rust = ToolchainRegistry.find("toolchain_rust")
+            assertNotNull(rust)
+            assertEquals("toolchain_rust", rust!!.packName)
+            assertEquals("Rust", rust.displayName)
+            assertEquals("Rust", rust.shortLabel)
+            assertEquals(
+                "https://github.com/itnsapurbalingga/VSCodroid/releases/latest/download/toolchain_rust.zip",
+                rust.downloadUrl,
+            )
+        }
+
+        @Test
         fun `the Copilot card is described in every locale`() {
             val res = File("src/main/res")
             assertTrue(res.isDirectory, "app/src/main/res was not where tests run")
@@ -336,7 +430,7 @@ class ToolchainRegistryTest {
     inner class FindTest {
 
         @ParameterizedTest(name = "find by full pack name: {0}")
-        @ValueSource(strings = ["toolchain_ruby", "toolchain_java", "toolchain_cpp", "toolchain_codex", "toolchain_copilot"])
+        @ValueSource(strings = ["toolchain_ruby", "toolchain_java", "toolchain_cpp", "toolchain_codex", "toolchain_copilot", "toolchain_bansos", "toolchain_kotlin", "toolchain_lua", "toolchain_opencode", "toolchain_perl", "toolchain_powershell", "toolchain_rust"])
         fun `finds by full pack name`(packName: String) {
             val result = ToolchainRegistry.find(packName)
             assertNotNull(result, "Should find toolchain by pack name: $packName")
@@ -350,6 +444,13 @@ class ToolchainRegistryTest {
             "cpp,toolchain_cpp",
             "codex,toolchain_codex",
             "copilot,toolchain_copilot",
+            "bansos,toolchain_bansos",
+            "kotlin,toolchain_kotlin",
+            "lua,toolchain_lua",
+            "opencode,toolchain_opencode",
+            "perl,toolchain_perl",
+            "powershell,toolchain_powershell",
+            "rust,toolchain_rust",
         )
         fun `finds by short name`(shortName: String, expectedPack: String) {
             val result = ToolchainRegistry.find(shortName)
@@ -358,7 +459,7 @@ class ToolchainRegistryTest {
         }
 
         @ParameterizedTest(name = "find returns null for unknown: {0}")
-        @ValueSource(strings = ["rust", "clang", "python", "toolchain_rust", ""])
+        @ValueSource(strings = ["clang", "python", "go", "toolchain_go", ""])
         fun `returns null for unknown toolchains`(name: String) {
             assertNull(ToolchainRegistry.find(name), "Should return null for unknown: $name")
         }

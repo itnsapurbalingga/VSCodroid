@@ -184,8 +184,8 @@ class ToolchainStateIntegrityTest {
      */
     @Test
     fun `an unknown name is passed through untouched`() {
-        assertEquals("rust", toolchainShortName("rust"))
-        assertEquals("toolchain_rust", toolchainShortName("toolchain_rust"))
+        assertEquals("go", toolchainShortName("go"))
+        assertEquals("toolchain_go", toolchainShortName("toolchain_go"))
     }
 
     /** Every state a removal reported, in order, with the reason each carried. */

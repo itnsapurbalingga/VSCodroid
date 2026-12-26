@@ -42,7 +42,7 @@ class ToolchainCardStateTest {
     fun `the picker leaves tool packs to the manager`() {
         val inPicker = picker().items.map { it.packName }
         val inManager = manager().items.map { it.packName }
-        val managerOnly = listOf("toolchain_codex", "toolchain_copilot")
+        val managerOnly = listOf("toolchain_codex", "toolchain_copilot", "toolchain_bansos", "toolchain_opencode", "toolchain_powershell")
 
         for (pack in managerOnly) {
             assertFalse(pack in inPicker, "the language picker offers $pack: $inPicker")
